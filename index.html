@@ -19,12 +19,12 @@ h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-si
 p{margin:0}a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 header{border-bottom:2px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:6px}
-.logo{display:flex;align-items:center;gap:8px;font-size:20px;text-decoration:none;text-transform:none}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:28px;text-decoration:none;text-transform:none}
 .logo .pill{font-family:"Plus Jakarta Sans",sans-serif}
-nav.main{display:flex;flex-wrap:wrap;gap:6px}
-nav.main a{text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border:2px solid transparent;border-radius:80px;min-height:44px;display:inline-flex;align-items:center}
-nav.main a[aria-current=page]{border-color:var(--line);background:var(--sun);color:#000}
+nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav.main a{text-decoration:none;font-weight:700;font-size:16px;padding:8px 18px;border:2px solid transparent;border-radius:80px;min-height:48px;display:inline-flex;align-items:center}
+nav.main a[aria-current=page]{border-color:var(--line);background:var(--pink);color:#000}
 .pill{display:inline-block;border:0;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--pink);color:#000;text-transform:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:3px solid var(--line);border-radius:80px;padding:12px 28px;background:var(--sage);color:#000;box-shadow:6px 6px 0 var(--line);font:400 17px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--line)}
@@ -96,7 +96,7 @@ textarea{min-height:96px;resize:vertical}
 footer{border-top:3px solid var(--line);padding-block:36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-.langbtn{min-height:44px;min-width:44px;border:2px solid var(--line);border-radius:80px;background:var(--card);color:var(--ink);font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;margin-left:4px}
+.langbtn{min-height:48px;min-width:48px;border:2px solid var(--line);border-radius:80px;background:var(--card);color:var(--ink);font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;margin-left:4px}
 [hidden]{display:none!important}
 @media(max-width:860px){.hero,.dl,.grid2,.qtop{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.hero{gap:56px;padding-top:16px}.book{max-width:280px}section{padding-block:56px}.sticky{position:static}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -105,7 +105,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 <body>
 <header><div class="wrap">
   <a class="logo disp" href="#accueil" aria-label="Love Rendezvous, accueil">
-    <svg width="36" height="25" viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 5.25 A12 12 0 0 1 22 24.75 A12 12 0 0 1 22 5.25 Z" fill="currentColor"/></svg>
+    <svg width="48" height="33" viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 5.25 A12 12 0 0 1 22 24.75 A12 12 0 0 1 22 5.25 Z" fill="currentColor"/></svg>
     Love Rendezvous <span class="pill">bêta</span>
   </a>
   <nav class="main" aria-label="Navigation principale">
