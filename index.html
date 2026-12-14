@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Rendezvous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1f1e);--ink:light-dark(#000,#FFF5E3);--line:light-dark(#000,#FFF5E3);
+--card:light-dark(#fff,#18302e);--mute:light-dark(#4a4d52,#c9c2b4);
+--pink:light-dark(#F7D4DC,#5a2f35);--sun:light-dark(#D2F1EF,#1f4441);--mauve:light-dark(#F7D4DC,#3a2a31);--sage:#E8A6BE;--azure:light-dark(#D2F1EF,#12302e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Anton,"Plus Jakarta Sans",sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{border-bottom:2px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:6px}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;text-decoration:none;text-transform:none}
+.logo .pill{font-family:"Plus Jakarta Sans",sans-serif}
+nav.main{display:flex;flex-wrap:wrap;gap:6px}
+nav.main a{text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border:2px solid transparent;border-radius:80px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a[aria-current=page]{border-color:var(--line);background:var(--sun);color:#000}
+.pill{display:inline-block;border:0;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--pink);color:#000;text-transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:3px solid var(--line);border-radius:80px;padding:12px 28px;background:var(--sage);color:#000;box-shadow:6px 6px 0 var(--line);font:400 17px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--line)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--line);padding:28px}
+section{padding-block:72px}
+.muted{color:var(--mute)}
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:40px 64px}
+.hero .lead{font-size:20px;margin:22px 0 30px;max-width:34em}
+.book{position:relative;aspect-ratio:3/4;max-width:380px;margin-inline:auto;background-color:#fff;border:3px solid #000;border-radius:10px 22px 22px 10px;box-shadow:12px 12px 0 var(--line);color:#000;padding:30px 28px;display:flex;flex-direction:column;transform:rotate(-3deg)}
+.book::before{content:"";position:absolute;inset:0 auto 0 18px;border-left:3px solid rgba(0,0,0,.25)}
+.book small{font-weight:700;font-size:15px}.book svg{width:62%;margin:auto}
+.book b{font:400 clamp(28px,3.4vw,40px)/1 Anton,sans-serif}.book span{margin-top:8px;font-size:15px}
+.tag{position:absolute;top:-18px;right:-14px;transform:rotate(8deg);background:#E8A6BE;color:#000;border:3px solid #000;border-radius:14px;padding:8px 14px;font:400 16px/1.1 Anton,sans-serif;box-shadow:4px 4px 0 #000;text-transform:uppercase}
+.herobg{background-color:var(--azure);border-bottom:3px solid var(--line)}
+#telecharger{background-color:var(--azure);color:var(--ink);border-block:3px solid var(--line)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.dl .lead{margin-top:18px;font-size:19px;opacity:.92}
+form{display:grid;gap:14px;color:var(--ink)}
+label{font-weight:700;font-size:15px}
+input[type=email],input[type=text],textarea,select{width:100%;min-height:56px;border:3px solid var(--line);border-radius:14px;padding:12px 16px;font:500 16px "Plus Jakarta Sans",sans-serif;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.45;color:var(--mute)}
+.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#000}
+.fine{font-size:13px;color:var(--mute)}
+.ok h3{margin-bottom:12px}.ok .btn{margin-top:20px}
+.err{color:#b3261e;font-size:14px;font-weight:700;min-height:1em}
+.band{background-color:var(--mauve);border-block:3px solid var(--line)}
+.quote{font-size:clamp(22px,2.6vw,30px);line-height:1.35;font-weight:700;max-width:30em}
+.quote+p{margin-top:18px;max-width:42em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.num{display:inline-grid;place-items:center;width:48px;height:48px;border:3px solid var(--line);border-radius:50%;background:var(--sun);font:400 20px/1 Anton,sans-serif;margin-bottom:18px;color:#000}
+.card h3{margin-bottom:10px}
+.dots{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.dots li{display:flex;gap:10px;align-items:baseline}
+.dots li::before{content:"";flex:none;width:12px;height:12px;border:3px solid var(--line);border-radius:50%;background:var(--sun);transform:translateY(1px)}
+.alt .dots li::before{background:var(--pink)}
+.paper{background-color:var(--sage);color:#000}.paper .muted{color:#2b2b2b}
+.eyebrow{display:inline-block;background:var(--pink);color:#000;border-radius:8px;padding:6px 14px;font:400 18px/1.1 Anton,sans-serif;text-transform:uppercase;margin-bottom:14px}
+.pat-d{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22translate%2830%2030%29%22%3E%3Cpath%20d%3D%22M0%2022%20L2%202%22%2F%3E%3Cpath%20d%3D%22M2%202%20C-6%20-2%20-9%20-6%20-10%20-10M2%202%20C-2%20-6%20-3%20-9%20-3%20-13M2%202%20C3%20-6%204%20-9%206%20-13M2%202%20C8%20-4%2011%20-6%2013%20-9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28110%2095%29%20rotate%2818%29%22%3E%3Cpath%20d%3D%22M0%2022%20L2%202%22%2F%3E%3Cpath%20d%3D%22M2%202%20C-6%20-2%20-9%20-6%20-10%20-10M2%202%20C-2%20-6%20-3%20-9%20-3%20-13M2%202%20C3%20-6%204%20-9%206%20-13M2%202%20C8%20-4%2011%20-6%2013%20-9%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2240%22%20r%3D%221.6%22%20fill%3D%22%23000%22%20fill-opacity%3D%220.16%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22125%22%20r%3D%221.6%22%20fill%3D%22%23000%22%20fill-opacity%3D%220.16%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2220%22%20r%3D%221.2%22%20fill%3D%22%23000%22%20fill-opacity%3D%220.16%22%2F%3E%3C%2Fsvg%3E")}.pat-f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%221.4%22%3E%3Cg%20transform%3D%22translate%2845%2050%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2840%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2880%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28120%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28160%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28200%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28240%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28320%29%22%2F%3E%3Ccircle%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28130%20130%29%20scale%28.85%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2840%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2880%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28120%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28160%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28200%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28240%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28320%29%22%2F%3E%3Ccircle%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+
+/* ressources */
+.pagehead{padding-block:48px 8px}.pagehead p{margin-top:16px;font-size:19px;max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{min-height:44px;border:3px solid var(--line);border-radius:80px;padding:8px 16px;background:var(--card);color:var(--ink);font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;padding-block:32px 72px}
+.res .card{display:flex;flex-direction:column;gap:10px;padding:24px}
+.kind{align-self:flex-start;border:2px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--pink);color:#000}
+.kind.t-Livre{background:var(--sun)}.kind.t-Podcast{background:#D2F1EF}.kind.t-Outil{background:#fff}
+.res h3{font-size:19px;line-height:1.15}
+.by{font-size:14px;font-weight:700}
+/* questions */
+.qtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:start;padding-block:32px 72px}
+.qlist{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.q{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px 18px 14px 14px;box-shadow:4px 4px 0 var(--line)}
+.vote{display:grid;justify-items:center;gap:2px;min-height:64px;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:700 17px "Plus Jakarta Sans",sans-serif;padding:6px}
+.vote svg{width:20px;height:20px}
+.vote[aria-pressed=true]{background:var(--sage);color:#000}
+.vote:disabled{cursor:default;opacity:.7}
+.q .t{font-weight:700;line-height:1.4}
+.q .m{font-size:13px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;border:2px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-right:6px;background:var(--sun);color:#000}
+.badge.new{background:var(--pink)}
+.sticky{position:sticky;top:20px}
+.status{font-size:14px;color:var(--mute);margin-top:16px}
+footer{border-top:3px solid var(--line);padding-block:36px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.langbtn{min-height:44px;min-width:44px;border:2px solid var(--line);border-radius:80px;background:var(--card);color:var(--ink);font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;margin-left:4px}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.dl,.grid2,.qtop{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.hero{gap:56px;padding-top:16px}.book{max-width:280px}section{padding-block:56px}.sticky{position:static}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo disp" href="#accueil" aria-label="Love Rendezvous, accueil">
+    <svg width="36" height="25" viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 5.25 A12 12 0 0 1 22 24.75 A12 12 0 0 1 22 5.25 Z" fill="currentColor"/></svg>
+    Love Rendezvous <span class="pill">bêta</span>
+  </a>
+  <nav class="main" aria-label="Navigation principale">
+    <a href="#accueil" data-v="accueil" data-en="The journal">Le carnet</a>
+    <a href="#ressources" data-v="ressources" data-en="Resources">Ressources</a>
+    <a href="#questions" data-v="questions" data-en="Community questions">Questions de la communauté</a>
+    <button class="langbtn" id="lang" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ACCUEIL -->
+<div id="v-accueil" data-view>
+  <div class="herobg pat-d"><div class="wrap hero">
+    <div>
+      <h1 data-en="A ritual to take care of your relationship">Un rituel pour prendre soin de la relation</h1>
+      <p class="lead" data-en="Once a year, each of you looks back on your own. Then you meet to decide together what the coming year will be.">Une fois par an, chacun fait le bilan de son côté. Puis vous vous retrouvez pour décider ensemble de l'année qui vient.</p>
+      <a class="btn" href="#telecharger" data-scroll data-en="Get the free journal">Recevoir le carnet gratuit</a>
+    </div>
+    <div class="book" role="img" aria-label="Couverture du carnet Love Rendezvous" data-en-aria="Love Rendezvous journal cover">
+      <span class="tag" data-en="Free">Gratuit</span>
+      <small>2026 → 2027</small>
+      <svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="80" cy="75" r="62" fill="none" stroke="#000" stroke-width="5"/><circle cx="140" cy="75" r="62" fill="none" stroke="#000" stroke-width="5"/><path d="M110 24 A62 62 0 0 1 110 126 A62 62 0 0 1 110 24 Z" fill="#000"/></svg>
+      <b>Love Rendezvous</b>
+      <span data-en="A yearly ritual for two">Un rituel annuel à deux</span>
+    </div>
+  </div></div>
+
+  <section id="telecharger" class="pat-d"><div class="wrap dl">
+    <div>
+      <span class="eyebrow" data-en="Free">Gratuit</span><h2 data-en="Download the journal">Téléchargez le carnet</h2>
+      <p class="lead" data-en="The PDF is free: print it at home, one copy each. Leave your email to hear about each new version: one email a year, at most.">Le PDF est gratuit, à imprimer chez vous, un exemplaire chacun. Laissez votre email pour être prévenu·e de chaque nouvelle version : un email par an, au maximum.</p>
+    </div>
+    <div class="card">
+      <form id="f" novalidate>
+        <div><label for="prenom" data-en="First name (optional)">Prénom (facultatif)</label><input id="prenom" type="text" autocomplete="given-name"></div>
+        <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+        <label class="check"><input id="ok" type="checkbox" required><span data-en="I agree to receive at most one email a year about new versions of Love Rendezvous. Unsubscribe in one click.">J'accepte de recevoir au plus un email par an sur les nouvelles versions de Love Rendezvous. Désinscription en un clic.</span></label>
+        <p class="err" id="err" aria-live="polite"></p>
+        <button class="btn" type="submit" data-en="Get the journal">Recevoir le carnet</button>
+        <p class="fine" data-en="Your data stays with us and is never sold.">Vos données restent chez nous et ne sont jamais revendues.</p>
+      </form>
+      <div class="ok" id="done" hidden aria-live="polite">
+        <h3 id="doneTitle">Merci !</h3>
+        <p class="muted" id="doneText"></p>
+        <a class="btn" id="pdf" href="#" hidden data-en="Download the PDF">Télécharger le PDF</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band pat-f"><div class="wrap">
+    <p class="quote" data-en="Every year we take stock at work, of our projects, of our lives. So why not of our relationship?">Chaque année, nous faisons le point au travail, sur nos projets, sur nos vies. Mais pourquoi pas sur notre relation ?</p>
+    <p data-en="Loving is the most beautiful thing we are given: Love Rendezvous gives you the time and the questions to take care of it.">Aimer est la plus belle chose qui nous soit offerte : Love Rendezvous vous donne un moment et des questions pour en prendre soin.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <span class="eyebrow" data-en="The ritual">Le rituel</span><h2 data-en="How it works">Comment ça marche</h2>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3 data-en="One journal each">Chacun son carnet</h3><p class="muted" data-en="Two to three hours, alone and somewhere quiet. You write for yourself, without holding back.">Deux à trois heures, seul·e et au calme. Vous écrivez pour vous, sans vous censurer.</p></div>
+      <div class="card"><span class="num">2</span><h3 data-en="A date for two">Un rendez-vous à deux</h3><p class="muted" data-en="Each of you shares what you want. The other listens, without correcting.">Chacun partage ce qu'il souhaite. L'autre écoute, sans corriger.</p></div>
+      <div class="card"><span class="num">3</span><h3 data-en="A shared direction">Un cap commun</h3><p class="muted" data-en="Together you choose what you want to live next year, and how.">Vous choisissez ensemble ce que vous voulez vivre l'année prochaine, et comment.</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <span class="eyebrow" data-en="The journal">Le carnet</span><h2 data-en="What&#x27;s inside">Ce qu'il y a dedans</h2>
+    <div class="grid2">
+      <div class="card"><h3 data-en="The year gone by">L'année écoulée</h3><p class="muted" data-en="Look back before deciding.">Regarder en arrière avant de décider.</p>
+        <ul class="dots"><li data-en="Leaf through your year, month by month">Feuilleter son année, mois par mois</li><li data-en="My life, our life: relationship, intimacy, daily life, work, money">Ma vie, notre vie : relation, intimité, quotidien, travail, argent</li><li data-en="What I take away: the best, the hardest, what I learned">Ce que je retiens : le meilleur, le plus dur, ce que j'ai appris</li></ul></div>
+      <div class="card alt"><h3 data-en="The year ahead">L'année à venir</h3><p class="muted" data-en="Dream big, then choose.">Rêver large, puis choisir.</p>
+        <ul class="dots"><li data-en="Dream: tell next year&#x27;s story in the past tense">Rêver : raconter l'année prochaine au passé</li><li data-en="What I wish for, area by area">Ce que je souhaite, domaine par domaine</li><li data-en="What I bring to our date">Ce que je propose pour notre rendez-vous</li><li data-en="My word for the year">Mon mot de l'année</li></ul></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap grid2" style="margin-top:0">
+    <div class="card">
+      <h3 data-en="A beta, over to you">Une bêta, à vous de jouer</h3>
+      <p class="muted" data-en="This journal is a beta. Suggest your questions and vote for other people&#x27;s: the most supported will go into the next version. It is published under a Creative Commons BY-NC-SA 4.0 licence: share it freely, but don&#x27;t sell it.">Ce carnet est en version bêta. Proposez vos questions et votez pour celles des autres : les plus soutenues entreront dans la prochaine version. Il est publié sous licence Creative Commons BY-NC-SA 4.0 : partagez-le librement, sans le revendre.</p>
+      <p style="margin-top:18px"><a href="#questions" data-en="Suggest a question →">Proposer une question →</a></p>
+    </div>
+    <div class="card paper">
+      <h3 data-en="Coming soon on paper">Bientôt en papier</h3>
+      <p class="muted" data-en="A beautiful printed edition is coming before Valentine&#x27;s Day. Subscribers will be the first to know.">Une belle version imprimée arrive avant la Saint-Valentin. Les inscrit·es seront les premier·es prévenu·es.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- RESSOURCES -->
+<div id="v-ressources" data-view hidden>
+  <div class="wrap pagehead">
+    <h1 data-en="Resources">Ressources</h1>
+    <p class="muted" data-en="The books, podcasts, ideas and tools behind Love Rendezvous. To go further, alone or together.">Les livres, podcasts, concepts et outils qui ont nourri Love Rendezvous. Pour aller plus loin, seul·e ou à deux.</p>
+    <div class="chips" id="rchips" role="group" aria-label="Filtrer par thème"></div>
+  </div>
+  <div class="wrap res" id="rlist"></div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="v-questions" data-view hidden>
+  <div class="wrap pagehead">
+    <h1 data-en="Community questions">Questions de la communauté</h1>
+    <p class="muted" data-en="Here are the questions in the current journal, and the ones you suggest. Vote for those that speak to you: the most supported will go into the next version.">Voici les questions du carnet actuel, et celles que vous proposez. Votez pour celles qui vous parlent : les plus soutenues entreront dans la prochaine version.</p>
+    <div class="chips" id="qchips" role="group" aria-label="Filtrer les questions"></div>
+  </div>
+  <div class="wrap qtop">
+    <div>
+      <ol class="qlist" id="qlist"></ol>
+      <p class="status" id="qstatus" aria-live="polite"></p>
+    </div>
+    <div class="card sticky">
+      <h3 data-en="Suggest a question">Proposer une question</h3>
+      <form id="qf" novalidate>
+        <div><label for="qt" data-en="Your question">Votre question</label><textarea id="qt" maxlength="240" placeholder="Ex. : Qu'est-ce qui m'a fait me sentir aimé·e cette année ?" data-en-ph="E.g. What made me feel loved this year?"></textarea></div>
+        <div><label for="qs" data-en="Part of the journal">Partie du carnet</label>
+          <select id="qs"><option value="L'année écoulée" data-en="The year gone by">L'année écoulée</option><option value="L'année à venir" data-en="The year ahead">L'année à venir</option><option value="Le rendez-vous à deux" data-en="The date for two">Le rendez-vous à deux</option></select></div>
+        <p class="err" id="qerr" aria-live="polite"></p>
+        <button class="btn" type="submit" data-en="Suggest">Proposer</button>
+        <p class="fine" data-en="Suggestions are reviewed before going into the journal.">Les propositions sont relues avant d'entrer dans le carnet.</p>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p data-en="Love Rendezvous is a journal made by Bonne Vie community.">Love Rendezvous est un carnet réalisé par Bonne Vie community.</p>
+  <nav aria-label="Informations légales"><a href="#accueil" data-en="Legal notice">Mentions légales</a><a href="#accueil" data-en="Privacy">Confidentialité</a><a href="#accueil">Contact</a></nav>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- Langue : anglais si l'appareil n'est pas en français ---------- */
+  let L = 'fr';
+  try { L = localStorage.getItem('lr-lang') || ''; } catch (e) { L = ''; }
+  if (L !== 'fr' && L !== 'en') L = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  const T = (fr, en) => L === 'en' ? en : fr;
+  function applyLang() {
+    document.documentElement.lang = L;
+    for (const el of document.querySelectorAll('[data-en]')) {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;
+      el.innerHTML = L === 'en' ? el.dataset.en : el.dataset.fr;
+    }
+    for (const el of document.querySelectorAll('[data-en-aria]')) {
+      if (el.dataset.frAria === undefined) el.dataset.frAria = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', L === 'en' ? el.dataset.enAria : el.dataset.frAria);
+    }
+    for (const el of document.querySelectorAll('[data-en-ph]')) {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.placeholder;
+      el.placeholder = L === 'en' ? el.dataset.enPh : el.dataset.frPh;
+    }
+    $('lang').textContent = L === 'en' ? 'FR' : 'EN';
+    $('lang').setAttribute('aria-label', L === 'en' ? 'Passer en français' : 'Switch to English');
+    document.title = 'Love Rendezvous';
+  }
+  $('lang').addEventListener('click', () => {
+    L = L === 'en' ? 'fr' : 'en';
+    try { localStorage.setItem('lr-lang', L); } catch (e) {}
+    applyLang(); renderRes(); renderQ();
+    if (!$('done').hidden) fillDone();
+  });
+
+  /* ---------- Vues ---------- */
+  const views = ['accueil','ressources','questions'];
+  function route() {
+    let h = location.hash.slice(1);
+    let target = null;
+    if (!views.includes(h)) { target = h ? document.getElementById(h) : null; h = 'accueil'; }
+    for (const v of views) $('v-' + v).hidden = v !== h;
+    for (const a of document.querySelectorAll('nav.main a')) { if (a.dataset.v === h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+
+  /* ---------- Téléchargement ---------- */
+  // Lien du PDF : à renseigner quand le carnet est prêt. Vide = état « bientôt disponible ».
+  const PDF_URL = ''; // ex. 'love-rendezvous.pdf' une fois le fichier déposé à côté de index.html
+  /* ---------- Configuration Supabase (Project Settings > API) ---------- */
+  const SUPABASE_URL = 'https://tmbyufelsawsuszntuvi.supabase.co'; // ex. 'https://abcd1234.supabase.co'
+  const SUPABASE_KEY = 'sb_publishable_kQEWKzHOijkEZa8gJCsFeA_A1ETguX9'; // clé publique « publishable » (sb_publishable_…) ou « anon »
+  async function rpc(fn, args) {
+    if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('config');
+    const h = { 'Content-Type': 'application/json', apikey: SUPABASE_KEY };
+    if (SUPABASE_KEY.startsWith('eyJ')) h.Authorization = 'Bearer ' + SUPABASE_KEY;
+    const r = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args || {}) });
+    if (!r.ok) throw new Error('http ' + r.status);
+    const t = await r.text(); return t ? JSON.parse(t) : null;
+  }
+  let doneName = '';
+  function fillDone() {
+    $('doneTitle').textContent = doneName ? T('Merci ' + doneName + ' !', 'Thank you, ' + doneName + '!') : T('Merci !', 'Thank you!');
+    if (PDF_URL) { $('doneText').textContent = T('Votre carnet est prêt. Imprimez-le en deux exemplaires, un pour chacun.', 'Your journal is ready. Print two copies, one for each of you.'); $('pdf').href = PDF_URL; $('pdf').hidden = false; }
+    else $('doneText').textContent = T('Le carnet est en cours de finalisation. Vous êtes inscrit·e : nous vous envoyons le PDF dès sa sortie.', 'The journal is being finalised. You’re signed up: we’ll send you the PDF as soon as it’s out.');
+  }
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('email');
+    if (!email.value || !email.checkValidity()) { $('err').textContent = T('Indiquez une adresse email valide.', 'Please enter a valid email address.'); email.focus(); return; }
+    if (!$('ok').checked) { $('err').textContent = T('Cochez la case pour recevoir le carnet.', 'Tick the box to get the journal.'); return; }
+    $('err').textContent = '';
+    doneName = $('prenom').value.trim();
+    const btn = $('f').querySelector('button[type=submit]'); btn.disabled = true;
+    try { await rpc('signup', { p_email: email.value.trim(), p_prenom: doneName, p_lang: L }); }
+    catch (err) { if (SUPABASE_URL) { btn.disabled = false; $('err').textContent = T('Inscription impossible pour le moment. Réessayez dans un instant.', 'We couldn’t sign you up just now. Please try again in a moment.'); return; } }
+    fillDone();
+    $('f').hidden = true; $('done').hidden = false;
+  });
+
+  /* ---------- Ressources ---------- */
+  // [thème FR, thème EN, type FR, type EN, titre FR, titre EN, auteur, description FR, description EN]
+  const RES = [
+    ['Attachement','Attachment','Concept','Concept','Évitant, anxieux, sécure','Avoidant, anxious, secure','Amir Levine & Rachel Heller, Attached',"Comprendre pourquoi l'un cherche la proximité quand l'autre prend de la distance, et sortir de la danse fusionnel / évitant.","Why one partner seeks closeness while the other pulls away, and how to step out of the anxious / avoidant dance."],
+    ['Attachement','Attachment','Livre','Book','Serre-moi fort','Hold Me Tight','Sue Johnson',"Sept conversations pour recréer un lien sûr, issues de la thérapie centrée sur les émotions.","Seven conversations to rebuild a secure bond, from emotionally focused therapy."],
+    ['Désir','Desire','Concept','Concept','Le paradoxe sécurité et désir','The security and desire paradox','Esther Perel, Mating in Captivity',"Le désir a besoin d'écart et de mystère, la sécurité de proximité : comment tenir les deux dans la durée.","Desire needs distance and mystery, security needs closeness: how to hold both over time."],
+    ['Désir','Desire','Podcast','Podcast','Where Should We Begin?','Where Should We Begin?','Esther Perel',"Des séances de thérapie de couple réelles, écoutées de l'intérieur (en anglais).","Real couples therapy sessions, heard from the inside."],
+    ['Communication','Communication','Concept','Concept',"Les cinq langages de l'amour",'The five love languages','Gary Chapman',"Mots, temps de qualité, cadeaux, services, toucher : chacun donne et reçoit l'amour à sa façon.","Words, quality time, gifts, acts of service, touch: each of us gives and receives love our own way."],
+    ['Communication','Communication','Concept','Concept','Les quatre cavaliers','The four horsemen','John Gottman, The Seven Principles',"Critique, mépris, défensive, mur : les quatre attitudes qui abîment un couple, et leurs antidotes.","Criticism, contempt, defensiveness, stonewalling: the four habits that wear a relationship down, and their antidotes."],
+    ['Communication','Communication','Livre','Book','Les mots sont des fenêtres','Nonviolent Communication','Marshall Rosenberg',"La communication non violente : dire un besoin sans accuser, en quatre temps.","Expressing a need without blame, in four steps."],
+    ['Se connaître','Knowing each other','Outil','Tool','Les 36 questions','The 36 questions','Arthur Aron',"Des questions de plus en plus intimes pour se découvrir, proches de l'esprit du carnet.","Increasingly personal questions to get to know each other, close to the spirit of the journal."],
+    ['Se connaître','Knowing each other','Outil','Tool','Year Compass','Year Compass','',"Le carnet de bilan annuel individuel qui a inspiré Love Rendezvous.","The individual yearly review booklet that inspired Love Rendezvous."],
+    ['Société','Society','Podcast','Podcast','Le cœur sur la table','Le cœur sur la table','Victoire Tuaillon',"L'amour comme sujet politique : égalité, charge mentale, nouvelles façons d'aimer.","Love as a political subject: equality, mental load, new ways of loving (in French)."],
+    ['Société','Society','Livre','Book',"Réinventer l'amour","Réinventer l'amour",'Mona Chollet',"Comment les rôles hérités pèsent sur l'intimité, et comment s'en défaire.","How inherited gender roles weigh on intimacy, and how to undo them (in French)."],
+    ['Société','Society','Livre','Book',"À propos d'amour",'All About Love','bell hooks',"L'amour défini comme une pratique : un choix qu'on renouvelle, pas un sentiment qui tombe du ciel.","Love as a practice: a choice we keep making, not a feeling that falls from the sky."],
+    ['Société','Society','Livre','Book',"Pourquoi l'amour fait mal",'Why Love Hurts','Eva Illouz',"Ce que la modernité fait à nos attentes amoureuses.","What modernity does to our romantic expectations."]
+  ];
+  const KIND = {Livre:'Livre', Podcast:'Podcast', Outil:'Outil', Concept:'Concept'};
+  let rTheme = 0; // 0 = tout, sinon index du thème
+  function renderRes() {
+    const themesFr = [...new Set(RES.map(r => r[0]))];
+    const label = i => i === 0 ? T('Tout','All') : (L === 'en' ? RES.find(r => r[0] === themesFr[i-1])[1] : themesFr[i-1]);
+    $('rchips').innerHTML = [0, ...themesFr.map((_, i) => i + 1)].map(i => `<button class="chip" type="button" aria-pressed="${i===rTheme}" data-i="${i}">${esc(label(i))}</button>`).join('');
+    $('rlist').innerHTML = RES.filter(r => rTheme === 0 || r[0] === themesFr[rTheme-1]).map(r => {
+      const th = T(r[0], r[1]), k = T(r[2], r[3]), t = T(r[4], r[5]), d = T(r[7], r[8]);
+      return `<article class="card"><span class="kind t-${esc(KIND[r[2]] || r[2])}">${esc(k)} · ${esc(th)}</span><h3>${esc(t)}</h3>${r[6] ? `<p class="by">${esc(r[6])}</p>` : ''}<p class="muted">${esc(d)}</p></article>`;
+    }).join('');
+  }
+  $('rchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { rTheme = +b.dataset.i; renderRes(); } });
+
+  /* ---------- Questions ---------- */
+  const PART_A = "L'année écoulée", PART_B = "L'année à venir", PART_C = 'Le rendez-vous à deux';
+  const PARTS_EN = {[PART_A]:'The year gone by', [PART_B]:'The year ahead', [PART_C]:'The date for two'};
+  const partLabel = p => L === 'en' ? (PARTS_EN[p] || p) : p;
+  const BASE = [
+    ['b1',PART_A,'Feuilleter l’année : quels moments marquants pour notre relation, mois par mois ?','Leafing through the year: which moments mattered for our relationship, month by month?'],
+    ['b2',PART_A,'Comment je me sens dans la relation ?','How do I feel in the relationship?'],
+    ['b3',PART_A,'Comment je me sens dans l’intimité ?','How do I feel about our intimacy?'],
+    ['b4',PART_A,'Avons-nous réussi à cultiver des temps chacun de notre côté ?','Did we manage to keep time for ourselves, each on our own?'],
+    ['b5',PART_A,'Enfants et proches : ai-je été présent·e comme je le voulais ?','Children and loved ones: was I there the way I wanted to be?'],
+    ['b6',PART_A,'Comment je me sens vis-à-vis de notre quotidien ?','How do I feel about our daily life?'],
+    ['b7',PART_A,'Quelle place le travail a-t-il prise dans ma vie ?','How much room did work take in my life?'],
+    ['b8',PART_A,'Comment je me sens dans mon rapport à l’argent ?','How do I feel about money?'],
+    ['b9',PART_A,'Mon meilleur moment avec toi cette année','My best moment with you this year'],
+    ['b10',PART_A,'Un moment difficile que nous avons traversé, et comment je l’ai vécu','A hard time we went through, and how I lived it'],
+    ['b11',PART_A,'Qu’est-ce qui nous a manqué ?','What did we miss?'],
+    ['b12',PART_A,'Ce que j’ai appris sur toi cette année','What I learned about you this year'],
+    ['b13',PART_A,'Ce dont je suis fier·e, pour moi et pour nous','What I’m proud of, for me and for us'],
+    ['b14',PART_A,'Merci pour… les petites et les grandes choses','Thank you for… the small things and the big ones'],
+    ['b15',PART_B,'Nous sommes le 31 décembre et l’année a été belle : qu’avons-nous vécu ?','It’s 31 December and it was a beautiful year: what did we live?'],
+    ['b16',PART_B,'Ce que je souhaite pour notre relation, notre intimité, nos proches, notre quotidien, notre argent','What I wish for our relationship, our intimacy, our loved ones, our daily life, our money'],
+    ['b17',PART_B,'Un projet à faire ensemble','A project to do together'],
+    ['b18',PART_B,'Une routine à mettre en place','A routine to start'],
+    ['b19',PART_B,'Une habitude que j’aimerais arrêter','A habit I’d like to stop'],
+    ['b20',PART_B,'Quel petit changement pourrait nous aider à mieux communiquer ?','What small change could help us communicate better?'],
+    ['b21',PART_B,'Un moment rien qu’à nous : un week-end, un voyage, une soirée','Time just for us: a weekend, a trip, an evening'],
+    ['b22',PART_B,'Ce dont j’aurai besoin de toi','What I’ll need from you'],
+    ['b23',PART_B,'Mon mot de l’année','My word for the year'],
+    ['b24',PART_B,'Trois choses que j’aime chez toi','Three things I love about you'],
+    ['b25',PART_B,'Ce que je veux te dire avant notre rendez-vous','What I want to tell you before our date']
+  ].map(([id,part,text,en]) => ({id, part, text, en, base:true}));
+
+  let proposals = [];
+  let tally = {};
+  let mine = new Set();
+  let me = null, live = false, qFilter = 0;
+  try { me = localStorage.getItem('lr-voter'); if (!me) { me = crypto.randomUUID(); localStorage.setItem('lr-voter', me); } } catch (e) { me = crypto.randomUUID(); }
+  const LS = 'lr-votes-v1';
+  try { mine = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch (e) {}
+  const filters = () => [T('Toutes','All'), T('Du carnet','From the journal'), T('Proposées','Suggested')];
+  const up = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L17 12 H12.5 V17 H7.5 V12 H3 Z" fill="currentColor"/></svg>';
+  let statusKey = '';
+  const STATUS = {local:['Les votes sont momentanément indisponibles : ils restent sur cet appareil.','Votes are temporarily unavailable: they stay on this device.'], voteErr:['Votre vote n’a pas pu être enregistré. Réessayez.','Your vote could not be saved. Please try again.'], thanks:['Merci ! Votre question est ajoutée à la liste.','Thank you! Your question has been added to the list.']};
+  const setStatus = k => { statusKey = k; $('qstatus').textContent = k ? T(...STATUS[k]) : ''; };
+
+  function count(id) { return (tally[id] || 0) + (!live && mine.has(id) ? 1 : 0); }
+  function renderQ() {
+    $('qchips').innerHTML = filters().map((t, i) => `<button class="chip" type="button" aria-pressed="${i===qFilter}" data-i="${i}">${t}</button>`).join('');
+    const all = [...BASE, ...proposals.map(p => ({...p, base:false}))]
+      .filter(q => qFilter === 0 || (qFilter === 1) === q.base)
+      .sort((a,b) => count(b.id) - count(a.id) || (a.base === b.base ? 0 : a.base ? -1 : 1));
+    $('qlist').innerHTML = all.map(q => {
+      const on = mine.has(q.id), n = count(q.id);
+      const text = q.base && L === 'en' ? q.en : q.text;
+      const aria = on ? T('Retirer mon vote','Remove my vote') : T('Voter pour cette question','Vote for this question');
+      return `<li class="q"><button class="vote" type="button" data-id="${esc(q.id)}" aria-pressed="${on}" aria-label="${aria} (${n} ${T('votes','votes')})">${up}<span>${n}</span></button>
+        <div><p class="t">${esc(text)}</p><p class="m"><span class="badge${q.base ? '' : ' new'}">${q.base ? T('Du carnet','From the journal') : T('Proposée','Suggested')}</span>${esc(partLabel(q.part))}</p></div></li>`;
+    }).join('');
+    if (statusKey) $('qstatus').textContent = T(...STATUS[statusKey]);
+  }
+  $('qchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { qFilter = +b.dataset.i; renderQ(); } });
+
+  function saveMine() { try { localStorage.setItem(LS, JSON.stringify([...mine])); } catch (e) {} }
+  async function sendVote(id, on) {
+    if (!live) return;
+    try { await rpc('set_vote', { p_voter: me, p_question: id, p_on: on }); } catch (e) { setStatus('voteErr'); }
+  }
+  $('qlist').addEventListener('click', e => {
+    const b = e.target.closest('.vote'); if (!b) return;
+    const id = b.dataset.id;
+    const on = !mine.has(id);
+    if (!on) { mine.delete(id); if (live) tally[id] = Math.max(0, (tally[id]||1) - 1); }
+    else { mine.add(id); if (live) tally[id] = (tally[id]||0) + 1; }
+    renderQ(); saveMine(); sendVote(id, on);
+    const nb = document.querySelector(`.vote[data-id="${CSS.escape(id)}"]`); nb && nb.focus();
+  });
+
+  $('qf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const text = $('qt').value.trim().replace(/\s+/g,' ');
+    if (text.length < 8) { $('qerr').textContent = T('Écrivez une question d’au moins quelques mots.', 'Please write a question of at least a few words.'); return; }
+    $('qerr').textContent = '';
+    const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), part: $('qs').value, text, at: Date.now() };
+    if (live) {
+      try { await rpc('propose', { p_id: p.id, p_part: p.part, p_text: p.text, p_lang: L, p_voter: me }); proposals.push(p); }
+      catch (err) { $('qerr').textContent = T('La proposition n’a pas pu être envoyée. Réessayez.', 'Your suggestion could not be sent. Please try again.'); return; }
+    } else proposals.push(p);
+    mine.add(p.id); if (live) tally[p.id] = (tally[p.id]||0) + 1; saveMine();
+    $('qt').value = ''; qFilter = 0; renderQ();
+    setStatus('thanks');
+  });
+
+  applyLang(); renderRes(); renderQ(); route();
+
+  /* Données partagées : propositions et votes de tous les visiteurs (Supabase) */
+  async function loadShared() {
+    try {
+      const [props, counts, my] = await Promise.all([rpc('list_proposals'), rpc('vote_counts'), rpc('my_votes', { p_voter: me })]);
+      proposals = (props || []).map(v => ({ id: String(v.id), part: String(v.part || ''), text: String(v.text || '') })).filter(p => p.text);
+      const t = {}; for (const c of (counts || [])) t[c.question_id] = Number(c.n) || 0;
+      tally = t;
+      mine = new Set((my || []).map(v => String(v.question_id)));
+      live = true; if (statusKey === 'local') setStatus('');
+      saveMine(); renderQ();
+    } catch (e) { if (!live) setStatus('local'); }
+  }
+  loadShared();
+  setInterval(() => { if (!document.hidden && location.hash === '#questions') loadShared(); }, 60000);
+}
+</script>
+</body>
+</html>
