@@ -7,9 +7,55 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Anton-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Anton-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/PlusJakartaSans-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/PlusJakartaSans-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/PlusJakartaSans-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/PlusJakartaSans-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#0f1f1e);--ink:light-dark(#000,#FFF5E3);--line:light-dark(#000,#FFF5E3);
 --card:light-dark(#fff,#18302e);--mute:light-dark(#4a4d52,#c9c2b4);
@@ -66,7 +112,7 @@ textarea{min-height:96px;resize:vertical}
 .dots li{display:flex;gap:10px;align-items:baseline}
 .dots li::before{content:"";flex:none;width:12px;height:12px;border:3px solid var(--line);border-radius:50%;background:var(--sun);transform:translateY(1px)}
 .alt .dots li::before{background:var(--pink)}
-.betacard{padding:clamp(28px,5vw,56px)}.betacard h2{margin:6px 0 16px}.betacard .lead{font-size:clamp(17px,1.6vw,20px);max-width:760px}.betagrid{margin-top:32px}.betagrid h3{margin-bottom:8px}.betafoot{margin-top:28px}.betacta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:24px}.textlink{font-weight:700}.more{margin-top:auto;padding-top:14px;font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dlnote{margin-top:14px}
+.betacard{padding:clamp(28px,5vw,56px)}.betacard h2{margin:6px 0 16px}.betacard .lead{font-size:clamp(17px,1.6vw,20px);max-width:760px}.betagrid{margin-top:32px}.betagrid h3{margin-bottom:8px}.betafoot{margin-top:28px}.betacta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:24px}.textlink{font-weight:700}.more{margin-top:auto;padding-top:14px;font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dlnote{margin-top:14px}.legal{max-width:780px}.legal h2{font-size:clamp(20px,2vw,24px);margin:32px 0 10px}.legal p,.legal li{line-height:1.6;margin:0 0 12px}.legal ul{padding-left:20px}.legal a{text-decoration:underline}.check a{text-decoration:underline}.todo{background:var(--pink);padding:0 4px}html[lang=en] .legal .fr,html:not([lang=en]) .legal .en{display:none}
 .eyebrow{display:inline-block;background:var(--pink);color:#000;border-radius:8px;padding:6px 14px;font:400 18px/1.1 Anton,sans-serif;text-transform:uppercase;margin-bottom:14px}
 .pat-d{background-image:url("motif-coeurs.png?v=4");background-size:300px 300px;background-repeat:repeat}.pat-f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221.4%22%3E%3Cg%20transform%3D%22translate%2845%2050%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2840%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2880%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28120%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28160%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28200%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28240%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28320%29%22%2F%3E%3Ccircle%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28130%20130%29%20scale%28.85%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2840%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%2880%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28120%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28160%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28200%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28240%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-8%22%20rx%3D%223%22%20ry%3D%226%22%20transform%3D%22rotate%28320%29%22%2F%3E%3Ccircle%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 
@@ -151,7 +197,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
     <div class="card">
       <form id="f" novalidate>
         <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
-        <label class="check"><input id="ok" type="checkbox" required><span data-en="I agree to receive at most one email a year about new versions of Love Rendezvous. Unsubscribe in one click.">J'accepte de recevoir au plus un email par an sur les nouvelles versions de Love Rendezvous. Désinscription en un clic.</span></label>
+        <label class="check"><input id="ok" type="checkbox" required><span data-en="I agree to receive at most one email a year about new versions of Love Rendezvous. Unsubscribe in one click. &lt;a href=&quot;#confidentialite&quot;&gt;Privacy&lt;/a&gt;">J'accepte de recevoir au plus un email par an sur les nouvelles versions de Love Rendezvous. Désinscription en un clic. <a href="#confidentialite">Confidentialité</a></span></label>
         <p class="err" id="err" aria-live="polite"></p>
         <button class="btn" type="submit" data-en="Get the journal">Recevoir le carnet</button>
         <p class="fine" data-en="Your data stays with us and is never sold.">Vos données restent chez nous et ne sont jamais revendues.</p>
@@ -239,11 +285,99 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
     </div>
   </div>
 </div>
+
+<!-- MENTIONS LÉGALES -->
+<div id="v-mentions" data-view hidden>
+  <div class="wrap pagehead legal">
+    <div class="fr" lang="fr">
+      <h1>Mentions légales</h1>
+      <h2>Éditeur du site</h2>
+      <p>Amicale Bonne Vie (l'association Bonne Vie), association déclarée.<br>Siège : <span class="todo">[adresse à compléter]</span><br>Contact : <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a></p>
+      <p>Directeur de la publication : <span class="todo">[nom à compléter]</span>, président de l'association.</p>
+      <h2>Hébergement</h2>
+      <p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+      <p>Base de données : Supabase, Inc., serveurs situés à Londres (Royaume-Uni). <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a></p>
+      <h2>Propriété intellectuelle</h2>
+      <p>Le carnet Love Rendezvous et les textes du site sont publiés sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">Creative Commons BY-NC-SA 4.0</a> : vous pouvez les partager et les adapter, en citant l'association Bonne Vie, sans usage commercial et sous la même licence. Le nom, le logo et les illustrations restent la propriété de l'association.</p>
+      <h2>Données personnelles</h2>
+      <p>Voir la page <a href="#confidentialite">Confidentialité</a>.</p>
+    </div>
+    <div class="en" lang="en">
+      <h1>Legal notice</h1>
+      <h2>Publisher</h2>
+      <p>Amicale Bonne Vie (the Bonne Vie association), a French non-profit association.<br>Registered office: <span class="todo">[address to be completed]</span><br>Contact: <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a></p>
+      <p>Publication director: <span class="todo">[name to be completed]</span>, president of the association.</p>
+      <h2>Hosting</h2>
+      <p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States, +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+      <p>Database: Supabase, Inc., servers located in London (United Kingdom). <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a></p>
+      <h2>Intellectual property</h2>
+      <p>The Love Rendezvous journal and the texts on this site are published under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-NC-SA 4.0</a> licence: you may share and adapt them, crediting the Bonne Vie association, for non-commercial use and under the same licence. The name, logo and illustrations remain the property of the association.</p>
+      <h2>Personal data</h2>
+      <p>See the <a href="#confidentialite">Privacy</a> page.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIDENTIALITÉ -->
+<div id="v-confidentialite" data-view hidden>
+  <div class="wrap pagehead legal">
+    <div class="fr" lang="fr">
+      <h1>Confidentialité</h1>
+      <p class="muted">Dernière mise à jour : 14 décembre 2026</p>
+      <p>En bref : on vous demande seulement votre email, pour vous envoyer le carnet et ses nouvelles versions, au plus un email par an. Pas de publicité, pas de pistage, pas de cookies, et vos données ne sont jamais vendues ni louées.</p>
+      <h2>Responsable du traitement</h2>
+      <p>Amicale Bonne Vie (l'association Bonne Vie), <span class="todo">[adresse à compléter]</span>. Contact : <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a>.</p>
+      <h2>Ce que nous collectons, et pourquoi</h2>
+      <ul>
+        <li><strong>Votre adresse email et votre langue</strong>, quand vous téléchargez le carnet. Elles servent à vous donner accès au PDF et à vous prévenir des nouvelles versions, au plus une fois par an. Base légale : votre consentement (la case à cocher). Conservation : jusqu'à votre désinscription, et au plus 3 ans après notre dernier échange.</li>
+        <li><strong>Vos propositions de questions</strong>. Elles sont anonymes : ne mettez pas d'informations personnelles dedans. Elles sont relues, peuvent être publiées sur le site et reprises dans le carnet. Conservation : tant que le projet existe.</li>
+        <li><strong>Vos votes</strong>. Ils sont liés à un identifiant aléatoire créé par votre navigateur, jamais à votre nom ni à votre email. Conservation : tant que le projet existe.</li>
+      </ul>
+      <h2>Ce qui reste sur votre appareil</h2>
+      <p>Le site n'utilise ni cookies, ni outil de mesure d'audience, ni publicité. Il garde seulement dans votre navigateur (stockage local) votre langue, l'identifiant aléatoire de vote et la liste de vos votes, pour que le site fonctionne. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur. Les polices de caractères sont hébergées sur le site lui-même.</p>
+      <h2>Qui y a accès</h2>
+      <p>Seuls les membres de l'association chargés du projet. Nous faisons appel à ces prestataires :</p>
+      <ul>
+        <li><strong>Supabase, Inc.</strong> : base de données (emails, propositions, votes), serveurs à Londres (Royaume-Uni, pays reconnu comme offrant une protection adéquate par la Commission européenne). Les transferts éventuels vers la société sont encadrés par les clauses contractuelles types de la Commission européenne.</li>
+        <li><strong>GitHub, Inc.</strong> : hébergement du site (États-Unis). Comme tout hébergeur, GitHub enregistre des journaux techniques (dont l'adresse IP) pour la sécurité du service. GitHub adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework).</li>
+      </ul>
+      <p>Si nous utilisons un outil d'envoi d'emails, il sera ajouté à cette liste avant le premier envoi.</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez à tout moment accéder à vos données, les corriger, les supprimer, vous opposer à leur utilisation, en limiter l'usage, les récupérer, ou retirer votre consentement. Écrivez-nous à <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a> : nous répondons sous un mois. Chaque email contiendra aussi un lien de désinscription en un clic.</p>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+    </div>
+    <div class="en" lang="en">
+      <h1>Privacy</h1>
+      <p class="muted">Last updated: 14 December 2026</p>
+      <p>In short: we only ask for your email, to send you the journal and its new versions, at most one email a year. No ads, no tracking, no cookies, and your data is never sold or rented.</p>
+      <h2>Data controller</h2>
+      <p>Amicale Bonne Vie (the Bonne Vie association), <span class="todo">[address to be completed]</span>. Contact: <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a>.</p>
+      <h2>What we collect, and why</h2>
+      <ul>
+        <li><strong>Your email address and language</strong>, when you download the journal. They are used to give you the PDF and to let you know about new versions, at most once a year. Legal basis: your consent (the tick box). Kept until you unsubscribe, and no longer than 3 years after our last contact.</li>
+        <li><strong>Your suggested questions</strong>. They are anonymous: please don't put personal information in them. They are reviewed, may be shown on the site and used in the journal. Kept for as long as the project exists.</li>
+        <li><strong>Your votes</strong>. They are tied to a random ID created by your browser, never to your name or email. Kept for as long as the project exists.</li>
+      </ul>
+      <h2>What stays on your device</h2>
+      <p>This site uses no cookies, no analytics and no ads. It only keeps in your browser (local storage) your language, the random voting ID and the list of your votes, so the site works. You can clear them at any time in your browser settings. Fonts are hosted on the site itself.</p>
+      <h2>Who has access</h2>
+      <p>Only the association members working on the project. We use these service providers:</p>
+      <ul>
+        <li><strong>Supabase, Inc.</strong>: database (emails, suggestions, votes), servers in London (United Kingdom, recognised by the European Commission as providing adequate protection). Any transfers to the company are covered by the European Commission's standard contractual clauses.</li>
+        <li><strong>GitHub, Inc.</strong>: website hosting (United States). Like any host, GitHub keeps technical logs (including IP addresses) for security. GitHub takes part in the EU–US Data Privacy Framework.</li>
+      </ul>
+      <p>If we use an email sending tool, it will be added to this list before the first email goes out.</p>
+      <h2>Your rights</h2>
+      <p>You can at any time access, correct or delete your data, object to or restrict its use, get a copy of it, or withdraw your consent. Write to <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a>: we reply within one month. Every email will also include a one-click unsubscribe link.</p>
+      <p>If you think your rights are not respected, you can complain to the CNIL, the French data protection authority (<a href="https://www.cnil.fr/en" target="_blank" rel="noopener">cnil.fr</a>).</p>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer><div class="wrap">
   <p data-en="Love Rendezvous is a journal made by the Bonne Vie association.">Love Rendezvous est un carnet réalisé par l'association Bonne Vie.</p>
-  <nav aria-label="Informations légales"><a href="#accueil" data-en="Legal notice">Mentions légales</a><a href="#accueil" data-en="Privacy">Confidentialité</a><a href="#accueil">Contact</a></nav>
+  <nav aria-label="Informations légales"><a href="#mentions" data-en="Legal notice">Mentions légales</a><a href="#confidentialite" data-en="Privacy">Confidentialité</a><a href="mailto:love@bonne-vie.fr">Contact</a></nav>
 </div></footer>
 
 <script>
@@ -289,7 +423,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('langmenu').hidden) { langMenu(false); $('lang').focus(); } });
 
   /* ---------- Vues ---------- */
-  const views = ['accueil','ressources','questions'];
+  const views = ['accueil','ressources','questions','mentions','confidentialite'];
   function route() {
     let h = location.hash.slice(1);
     let target = null;
