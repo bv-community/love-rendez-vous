@@ -1,12 +1,16 @@
 # Réveil Supabase : une requête légère tous les 3 jours pour que le projet gratuit
 # ne soit jamais mis en pause (pause après 7 jours sans activité).
 # Utilise seulement la clé publique « publishable », déjà visible dans index.html.
+# Une fois par mois, le réveil note aussi la date dans .github/reveil.txt :
+# ce petit commit empêche GitHub de couper les tâches programmées (60 jours sans activité).
 name: Réveil Supabase
 on:
   schedule:
     - cron: '17 6 */3 * *'
+    - cron: '23 5 1 * *'
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: write
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -20,3 +24,14 @@ jobs:
             -H 'Content-Type: application/json' \
             -d '{"p_voter":"00000000-0000-4000-8000-000000000000"}' > /dev/null
           echo "Supabase répond, projet actif."
+      - name: Garder le dépôt actif (une fois par mois)
+        if: github.event.schedule == '23 5 1 * *' || github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+      - name: Noter la date du réveil
+        if: github.event.schedule == '23 5 1 * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          date -u '+Dernier réveil : %Y-%m-%d %H:%M UTC' > .github/reveil.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/reveil.txt
+          git commit -m "Réveil mensuel du dépôt" && git push || echo "Rien à noter"
