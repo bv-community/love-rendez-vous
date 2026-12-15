@@ -65,7 +65,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.disp{font-family:Anton,"Plus Jakarta Sans",sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
 h1{font-size:clamp(40px,6vw,68px)}
-.rot{display:grid;color:#000}.rot>span{grid-area:1/1;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .6s ease;pointer-events:none}.rot>span.on{opacity:1;transform:none}.rot>span.out{opacity:0;transform:translateY(-.35em)}.rlead{display:block}@media (prefers-reduced-motion:reduce){.rot>span{transition:none;transform:none}.rot>span.out{transform:none}}
+.rot{display:grid;color:#000}.rot>span{grid-area:1/1;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .45s ease;pointer-events:none}.rot>span.on{opacity:1;transform:none}.rot>span.out{opacity:0;transform:translateY(-.35em)}.rlead{display:block}@media (prefers-reduced-motion:reduce){.rot>span{transition:none;transform:none}.rot>span.out{transform:none}}
 h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:24px}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -547,8 +547,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
       if (document.hidden) return;
       const k = r.children, cur = k[rotI]; rotI = (rotI + 1) % k.length;
       cur.classList.remove('on'); cur.classList.add('out');
-      setTimeout(() => cur.classList.remove('out'), 650);
-      k[rotI].classList.add('on');
+      const nx = k[rotI];
+      setTimeout(() => { cur.classList.remove('out'); nx.classList.add('on'); }, 450);
     }, 3200);
   }
   function applyLang() {
