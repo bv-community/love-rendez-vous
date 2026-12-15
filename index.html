@@ -528,18 +528,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   const T = (fr, en) => L === 'fr' ? fr : L === 'en' ? en : ((TR[en] && TR[en][L]) || en);
   const LANG_LABEL = {fr:'Langue : français', en:'Language: English', es:'Idioma: español', de:'Sprache: Deutsch', it:'Lingua: italiano'};
   const ROT = {
-    fr: ['Un rituel pour', ['prendre soin de la relation', 'se redécouvrir', 'grandir à deux']],
-    en: ['A ritual to', ['take care of your relationship', 'rediscover each other', 'grow together']],
-    es: ['Un ritual para', ['cuidar la relación', 'redescubrirse', 'crecer juntos']],
-    de: ['Ein Ritual, um', ['eure Beziehung zu pflegen', 'euch neu zu entdecken', 'gemeinsam zu wachsen']],
-    it: ['Un rituale per', ['prendersi cura della relazione', 'riscoprirsi', 'crescere insieme']]
+    fr: ['Un rituel pour', ['prendre soin|de la relation', 'se|redécouvrir', 'grandir|à deux']],
+    en: ['A ritual to', ['take care of|your relationship', 'rediscover|each other', 'grow|together']],
+    es: ['Un ritual para', ['cuidar|la relación', 'volver a|descubrirse', 'crecer|juntos']],
+    de: ['Ein Ritual, um', ['eure Beziehung|zu pflegen', 'euch neu|zu entdecken', 'gemeinsam|zu wachsen']],
+    it: ['Un rituale per', ['prendersi cura|della relazione', 'riscoprirsi|a vicenda', 'crescere|insieme']]
   };
   let rotI = 0, rotTimer;
   function renderRot() {
     const [lead, words] = ROT[L] || ROT.en, h = $('heroh');
     h.querySelector('.rlead').textContent = lead;
     const r = h.querySelector('.rot'); r.innerHTML = '';
-    for (const w of words) { const sp = document.createElement('span'); sp.textContent = w; r.append(sp); }
+    for (const w of words) { const sp = document.createElement('span'); w.split('|').forEach((t, i) => { if (i) sp.append(document.createElement('br')); sp.append(t); }); r.append(sp); }
     rotI = 0; r.children[0].classList.add('on');
     clearInterval(rotTimer);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
