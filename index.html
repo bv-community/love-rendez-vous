@@ -143,7 +143,7 @@ textarea{min-height:96px;resize:vertical}
 .status{font-size:14px;color:var(--mute);margin-top:16px}
 footer{border-top:3px solid var(--line);padding-block:36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;align-items:center;gap:6px;font-weight:700}.madein svg{flex:none}
 .langsel{position:relative;margin-left:4px}.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border:2px solid var(--line);border-radius:80px;background:var(--card);color:var(--ink);cursor:pointer}.langbtn #langflag{display:inline-flex}.flag{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}.caret{width:11px;height:7px}.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);min-width:170px}.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}.langmenu button:hover,.langmenu button[aria-current=true]{background:var(--pink)}
 [hidden]{display:none!important}
 @media(max-width:860px){.hero,.dl,.grid2,.qtop{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.hero{gap:56px;padding-top:16px}.books{max-width:280px}.book{padding:48px 18px 18px}.book>b{font-size:34px}section{padding-block:56px}.sticky{position:static}}
@@ -506,6 +506,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <footer><div class="wrap">
   <p data-en="Compass of Love is a journal made by the Bonne Vie association.">Compass of Love est un carnet réalisé par l'association Bonne Vie.</p>
+  <p class="madein">Made in Paris with love <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" fill="#E8A6BE" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg></p>
   <nav aria-label="Informations légales"><a href="#mentions" data-en="Legal notice">Mentions légales</a><a href="#confidentialite" data-en="Privacy">Confidentialité</a><a href="mailto:love@bonne-vie.fr">Contact</a></nav>
 </div></footer>
 
