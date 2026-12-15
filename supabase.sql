@@ -15,6 +15,9 @@ create table if not exists public.proposals (
   text       text not null check (char_length(text) between 8 and 400),
   lang       text check (char_length(lang) <= 5),
   hidden     boolean not null default false,   -- cocher pour masquer une proposition (modération)
+  status     text not null default 'pending' check (status in ('pending','approved','rejected')),  -- relecture avant publication
+  review_note text,
+  reviewed_at timestamptz,
   created_at timestamptz not null default now()
 );
 
@@ -52,7 +55,7 @@ end $$;
 
 create or replace function public.list_proposals()
 returns table(id text, part text, text text) language sql stable security definer set search_path = public as $$
-  select id, part, text from proposals where not hidden order by created_at;
+  select id, part, text from proposals where status = 'approved' and not hidden order by created_at;
 $$;
 
 -- Voter / retirer son vote
