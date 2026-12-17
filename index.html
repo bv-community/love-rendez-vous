@@ -411,11 +411,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <li><strong>Une empreinte technique anti-abus</strong>. Pour limiter les robots, la base calcule une empreinte chiffrée de votre adresse IP (jamais l’adresse en clair) et compte vos inscriptions, propositions et votes. Base légale : notre intérêt légitime à protéger le service. Conservation : 24 heures.</li>
       </ul>
       <h2>Ce qui reste sur votre appareil</h2>
-      <p>Le site n'utilise ni cookies, ni outil de mesure d'audience, ni publicité. Il garde seulement dans votre navigateur (stockage local) votre langue, l'identifiant aléatoire de vote et la liste de vos votes, pour que le site fonctionne. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur. Les polices de caractères sont hébergées sur le site lui-même.</p>
+      <p>Le site n'utilise ni cookies, ni publicité. Pour savoir combien de personnes le visitent, il utilise GoatCounter, un outil de statistiques sans cookies qui ne collecte aucune donnée personnelle et ne permet pas de vous suivre d'un site à l'autre. Il garde seulement dans votre navigateur (stockage local) votre langue, l'identifiant aléatoire de vote et la liste de vos votes, pour que le site fonctionne. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur. Les polices de caractères sont hébergées sur le site lui-même.</p>
       <h2>Qui y a accès</h2>
       <p>Seuls les membres de l'association chargés du projet. Nous faisons appel à ces prestataires :</p>
       <ul>
         <li><strong>Supabase, Inc.</strong> : base de données (emails, propositions, votes), serveurs à Londres (Royaume-Uni, pays reconnu comme offrant une protection adéquate par la Commission européenne). Les transferts éventuels vers la société sont encadrés par les clauses contractuelles types de la Commission européenne.</li>
+        <li><strong>GoatCounter</strong> (Martin Tournoij, Pays-Bas) : statistiques de visite anonymes, sans cookies.</li>
         <li><strong>GitHub, Inc.</strong> : hébergement du site (États-Unis). Comme tout hébergeur, GitHub enregistre des journaux techniques (dont l'adresse IP) pour la sécurité du service. GitHub adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework).</li>
       </ul>
       <p>Si nous utilisons un outil d'envoi d'emails, il sera ajouté à cette liste avant le premier envoi.</p>
@@ -437,11 +438,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <li><strong>A technical anti-abuse fingerprint</strong>. To keep robots out, the database computes an encrypted fingerprint of your IP address (never the address itself) and counts your sign-ups, suggestions and votes. Legal basis: our legitimate interest in protecting the service. Kept for: 24 hours.</li>
       </ul>
       <h2>What stays on your device</h2>
-      <p>This site uses no cookies, no analytics and no ads. It only keeps in your browser (local storage) your language, the random voting ID and the list of your votes, so the site works. You can clear them at any time in your browser settings. Fonts are hosted on the site itself.</p>
+      <p>This site uses no cookies and no ads. To know how many people visit it, it uses GoatCounter, a cookie-free analytics tool that collects no personal data and cannot follow you from site to site. It only keeps in your browser (local storage) your language, the random voting ID and the list of your votes, so the site works. You can clear them at any time in your browser settings. Fonts are hosted on the site itself.</p>
       <h2>Who has access</h2>
       <p>Only the association members working on the project. We use these service providers:</p>
       <ul>
         <li><strong>Supabase, Inc.</strong>: database (emails, suggestions, votes), servers in London (United Kingdom, recognised by the European Commission as providing adequate protection). Any transfers to the company are covered by the European Commission's standard contractual clauses.</li>
+        <li><strong>GoatCounter</strong> (Martin Tournoij, Netherlands): anonymous visit statistics, without cookies.</li>
         <li><strong>GitHub, Inc.</strong>: website hosting (United States). Like any host, GitHub keeps technical logs (including IP addresses) for security. GitHub takes part in the EU–US Data Privacy Framework.</li>
       </ul>
       <p>If we use an email sending tool, it will be added to this list before the first email goes out.</p>
@@ -849,6 +851,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   addEventListener('hashchange', maybeLoad); maybeLoad();
   setInterval(() => { if (!document.hidden && location.hash === '#questions') loadShared(); }, 60000);
 }
+</script>
+<script data-goatcounter="https://bonnevie.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Statistiques GoatCounter (sans cookies) : une page vue par vue du site, préfixée pour la distinguer de bonne-vie.fr
+  (function () {
+    var send = function () {
+      if (!window.goatcounter || !window.goatcounter.count) return;
+      var v = location.hash.replace('#', '') || 'accueil';
+      window.goatcounter.count({ path: '/questionsforlove/' + v, title: 'Questions for Love · ' + v });
+    };
+    var wait = function () { if (window.goatcounter && window.goatcounter.count) send(); else setTimeout(wait, 300); };
+    window.addEventListener('load', wait);
+    window.addEventListener('hashchange', send);
+  })();
 </script>
 </body>
 </html>
