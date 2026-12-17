@@ -251,7 +251,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="grid3">
       <div class="card"><span class="num">1</span><h3 data-en="One journal each">Un carnet chacun</h3><p class="muted" data-en="Download the journal and print two copies, one for each of you.">Téléchargez le carnet et imprimez-le en deux exemplaires, un pour chacun·e.</p></div>
       <div class="card"><span class="num">2</span><h3 data-en="Each on your own">Chacun·e de son côté</h3><p class="muted" data-en="Set aside two to three hours, alone, to answer the questions about the year gone by and the year ahead.">Prenez deux à trois heures, seul·e, pour répondre aux questions sur l'année écoulée et l'année à venir.</p></div>
-      <div class="card"><span class="num">3</span><h3 data-en="Together">Mise en commun</h3><p class="muted" data-en="Meet up for an evening for two. Each shares their answers while the other listens and takes notes, then you choose your decisions and your word for the year.">Retrouvez-vous pour une soirée à deux. Chacun·e partage ses réponses pendant que l'autre écoute et prend des notes, puis vous choisissez vos décisions et votre mot de l'année.</p></div>
+      <div class="card"><span class="num">3</span><h3 data-en="Together">On se retrouve</h3><p class="muted" data-en="Meet up for an evening for two. Each shares their answers while the other listens and takes notes, then you choose your decisions and your word for the year.">Retrouvez-vous pour une soirée à deux. Chacun·e partage ses réponses pendant que l'autre écoute et prend des notes, puis vous choisissez vos décisions et votre mot de l'année.</p></div>
     </div>
     <p class="origin" data-en="Compass of Love was inspired by <a href=&quot;https://yearcompass.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Year Compass</a> and by the <a href=&quot;https://www.nytimes.com/2015/01/11/style/modern-love-to-fall-in-love-with-anyone-do-this.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>36 questions to fall in love</a> made famous by the New York Times. Many studies show that asking each other questions brings people closer, and builds empathy and trust.">Compass of Love s’inspire de <a href="https://yearcompass.com/" target="_blank" rel="noopener">Year Compass</a> et des <a href="https://www.nytimes.com/2015/01/11/style/modern-love-to-fall-in-love-with-anyone-do-this.html" target="_blank" rel="noopener">36 questions pour tomber amoureux</a> rendues célèbres par le New York Times. De nombreuses études montrent que se poser des questions à deux rapproche, et renforce l’empathie et la confiance.</p>
   </div></section>
@@ -314,7 +314,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <div class="hp" aria-hidden="true"><label>Site web <input id="hp2" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div><label for="qt" data-en="Your question">Votre question</label><textarea id="qt" maxlength="240" placeholder="Ex. : Qu'est-ce qui m'a fait me sentir aimé·e cette année ?" data-en-ph="E.g. What made me feel loved this year?"></textarea></div>
         <div><label for="qs" data-en="Part of the journal">Partie du carnet</label>
-          <select id="qs"><option value="L'année écoulée" data-en="The year gone by">Partie 1 · L'année écoulée</option><option value="L'année à venir" data-en="The year ahead">Partie 1 · L'année à venir</option><option value="Le rendez-vous à deux" data-en="Together">Partie 2 · Mise en commun</option></select></div>
+          <select id="qs"><option value="L'année écoulée" data-en="The year gone by">Partie 1 · L'année écoulée</option><option value="L'année à venir" data-en="The year ahead">Partie 1 · L'année à venir</option><option value="Le rendez-vous à deux" data-en="Together">Partie 2 · On se retrouve</option></select></div>
         <p class="err" id="qerr" aria-live="polite"></p>
         <button class="btn" type="submit" data-en="Suggest">Proposer</button>
         <p class="fine" data-en="Suggestions are published right away and reviewed every day.">Les propositions sont publiées tout de suite et relues chaque jour.</p>
@@ -731,7 +731,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   /* ---------- Questions ---------- */
   const PART_A = "L'année écoulée", PART_B = "L'année à venir", PART_C = 'Le rendez-vous à deux';
   const PARTS_EN = {[PART_A]:'The year gone by', [PART_B]:'The year ahead', [PART_C]:'Together'};
-  const PARTS_FR = {[PART_A]:'Partie 1 · L’année écoulée', [PART_B]:'Partie 1 · L’année à venir', [PART_C]:'Partie 2 · Mise en commun'};
+  const PARTS_FR = {[PART_A]:'Partie 1 · L’année écoulée', [PART_B]:'Partie 1 · L’année à venir', [PART_C]:'Partie 2 · On se retrouve'};
   const partLabel = p => PARTS_EN[p] ? T(PARTS_FR[p] || p, PARTS_EN[p]) : p;
   const BASE = [
     ['b1',PART_A,'Feuilleter l’année : quels moments marquants pour notre relation, mois par mois ?','Leafing through the year: which moments mattered for our relationship, month by month?'],
