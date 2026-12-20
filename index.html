@@ -148,7 +148,7 @@ textarea{min-height:96px;resize:vertical}
 .qlist{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .q{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px 18px 14px 14px;box-shadow:4px 4px 0 var(--line)}
 .vote{display:grid;justify-items:center;gap:2px;min-height:64px;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:700 17px "Plus Jakarta Sans",sans-serif;padding:6px}
-.vote svg{width:20px;height:20px}.vote{align-content:center}.vote span:empty{display:none}
+.vote svg{width:20px;height:20px}.vote{align-content:center}.vote .vn{font:400 20px/1 Anton,sans-serif}.q .t{margin:0}
 .vote[aria-pressed=true]{background:var(--sage);color:#000}
 .vote:disabled{cursor:default;opacity:.7}
 .q .t{font-weight:700;line-height:1.4}
@@ -296,8 +296,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 <div id="v-questions" data-view hidden>
   <div class="wrap pagehead">
     <h1 data-en="Community questions">Questions de la communauté</h1>
-    <p class="muted" data-en="Here are the questions in the current journal, and the ones you suggest. Vote for those that speak to you: the most supported may go into the next version.">Voici les questions du carnet actuel, et celles que vous proposez. Votez pour celles qui vous parlent : les plus soutenues pourront entrer dans la prochaine version.</p>
-    <div class="chips" id="qchips" role="group" aria-label="Filtrer les questions"></div>
+    <p class="muted" data-en="Here are the questions in the current journal, and the ones you suggest. Vote for those that speak to you: the most supported come first, and may go into the next version.">Voici les questions du carnet actuel, et celles que vous proposez. Votez pour celles qui vous parlent : les plus soutenues apparaissent en premier, et pourront entrer dans la prochaine version.</p>
   </div>
   <div class="wrap qtop">
     <div>
@@ -762,11 +761,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   let proposals = [];
   let tally = {};
   let mine = new Set();
-  let me = null, live = false, qFilter = 0;
+  let me = null, live = false;
   try { me = localStorage.getItem('lr-voter'); if (!me) { me = crypto.randomUUID(); localStorage.setItem('lr-voter', me); } } catch (e) { me = crypto.randomUUID(); }
   const LS = 'lr-votes-v1';
   try { mine = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch (e) {}
-  const filters = () => [T('Toutes','All'), T('Du carnet','From the journal'), T('Proposées','Suggested')];
   const up = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L17 12 H12.5 V17 H7.5 V12 H3 Z" fill="currentColor"/></svg>';
   let statusKey = '';
   const STATUS = {local:['Les votes sont momentanément indisponibles : ils restent sur cet appareil.','Votes are temporarily unavailable: they stay on this device.'], voteErr:['Votre vote n’a pas pu être enregistré. Réessayez.','Your vote could not be saved. Please try again.'], thanks:['Merci ! Votre question est ajoutée à la liste.','Thank you! Your question has been added to the list.'], review:['Merci ! Votre question sera publiée après relecture.','Thank you! Your question will be published once it has been reviewed.']};
@@ -774,20 +772,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 
   function count(id) { return (tally[id] || 0) + (!live && mine.has(id) ? 1 : 0); }
   function renderQ() {
-    $('qchips').innerHTML = filters().map((t, i) => `<button class="chip" type="button" aria-pressed="${i===qFilter}" data-i="${i}">${t}</button>`).join('');
     const all = [...BASE, ...proposals.map(p => ({...p, base:false}))]
-      .filter(q => qFilter === 0 || (qFilter === 1) === q.base)
       .sort((a,b) => count(b.id) - count(a.id) || (a.base === b.base ? 0 : a.base ? -1 : 1));
     $('qlist').innerHTML = all.map(q => {
       const on = mine.has(q.id), n = count(q.id);
       const text = q.base ? T(q.text, q.en) : q.text;
       const aria = on ? T('Retirer mon vote','Remove my vote') : T('Voter pour cette question','Vote for this question');
-      return `<li class="q"><button class="vote" type="button" data-id="${esc(q.id)}" aria-pressed="${on}" aria-label="${aria} (${n} ${T('votes','votes')})">${up}<span>${(n >= 5 || on) ? n : ''}</span></button>
-        <div><p class="t">${esc(text)}</p><p class="m"><span class="badge${q.base ? '' : ' new'}">${q.base ? T('Du carnet','From the journal') : T('Proposée','Suggested')}</span>${esc(partLabel(q.part))}</p></div></li>`;
+      return `<li class="q"><button class="vote" type="button" data-id="${esc(q.id)}" aria-pressed="${on}" aria-label="${aria} (${n} ${T('votes','votes')})">${up}<span class="vn">${n}</span></button>
+        <p class="t">${esc(text)}</p></li>`;
     }).join('');
     if (statusKey) $('qstatus').textContent = T(...STATUS[statusKey]);
   }
-  $('qchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { qFilter = +b.dataset.i; renderQ(); } });
 
   function saveMine() { try { localStorage.setItem(LS, JSON.stringify([...mine])); } catch (e) {} }
   async function sendVote(id, on) {
@@ -817,12 +812,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
       // publiée tout de suite si le filtre automatique ne voit rien de suspect, sinon en attente de relecture
       if (st === 'approved') { proposals.push(p); tally[p.id] = (tally[p.id]||0) + 1; }
       mine.add(p.id); saveMine();
-      $('qt').value = ''; qFilter = 0; renderQ();
+      $('qt').value = ''; renderQ();
       setStatus(st === 'approved' ? 'thanks' : 'review');
       return;
     }
     proposals.push(p); mine.add(p.id); saveMine();
-    $('qt').value = ''; qFilter = 0; renderQ();
+    $('qt').value = ''; renderQ();
     setStatus('thanks');
   });
 
@@ -845,7 +840,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   let sharedLoaded = false;
   const maybeLoad = () => { if (location.hash === '#questions' && !sharedLoaded) { sharedLoaded = true; loadShared(); } };
   addEventListener('hashchange', maybeLoad); maybeLoad();
-  setInterval(() => { if (!document.hidden && location.hash === '#questions') loadShared(); }, 60000);
+  setInterval(() => { if (!document.hidden && location.hash === '#questions') loadShared(); }, 30000);
 }
 </script>
 <script data-goatcounter="https://bonnevie.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
