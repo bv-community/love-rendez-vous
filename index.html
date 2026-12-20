@@ -23,6 +23,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Caveat-600-latin.woff2) format('woff2');
+}
+@font-face {
   font-family: 'Anton';
   font-style: normal;
   font-weight: 400;
@@ -100,7 +107,7 @@ section{padding-block:72px}
 /* accueil */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:40px 64px}
 .hero .lead{font-size:20px;margin:22px 0 30px;max-width:34em}
-.books{position:relative;max-width:380px;width:100%;margin-inline:auto}.book2{position:absolute;inset:0;background:#fff url("motif-coeurs.png?v=4") 0 0/150px;border:3px solid #000;border-radius:18px;box-shadow:12px 12px 0 var(--line);transform:translate(30px,6px) rotate(5deg)}.book{position:relative;aspect-ratio:3/4;background:#fff url("motif-coeurs.png?v=4") 0 0/150px;border:3px solid #000;border-radius:18px;box-shadow:12px 12px 0 var(--line);color:#000;padding:56px 26px 24px;display:flex;flex-direction:column;align-items:center;transform:rotate(-3deg)}.ctop{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px}.cdate{font:400 15px/1.2 Anton,sans-serif;border:2.5px solid #000;border-radius:8px;padding:2px 10px;background:#fff;letter-spacing:.02em}.cbeta{font-size:11px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:2px 8px;background:#fff}.book>svg{width:44%;margin:18px 0 0}.book>b{font:400 clamp(34px,4.2vw,50px)/.98 Anton,sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.02em;margin-top:14px}.csub{margin-top:8px;font-size:15px;font-weight:700}.cfill{margin-top:auto;align-self:stretch;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.cfill i{flex:1;height:20px;border:2.5px solid #000;border-radius:8px;background:#fff;box-shadow:3px 3px 0 #000}
+.books{position:relative;max-width:380px;width:100%;margin-inline:auto}.book2{position:absolute;inset:0;background:#fff url("motif-coeurs.png?v=4") 0 0/150px;border:3px solid #000;border-radius:18px;box-shadow:12px 12px 0 var(--line);transform:translate(30px,6px) rotate(5deg)}.book{position:relative;aspect-ratio:3/4;background:#fff url("motif-coeurs.png?v=4") 0 0/150px;border:3px solid #000;border-radius:18px;box-shadow:12px 12px 0 var(--line);color:#000;padding:56px 26px 24px;display:flex;flex-direction:column;align-items:center;transform:rotate(-3deg)}.ctop{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px}.cdate{font:400 15px/1.2 Anton,sans-serif;border:2.5px solid #000;border-radius:8px;padding:2px 10px;background:#fff;letter-spacing:.02em}.cbeta{font-size:11px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:2px 8px;background:#fff}.book>svg{width:44%;margin:18px 0 0}.book>b{font:400 clamp(34px,4.2vw,50px)/.98 Anton,sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.02em;margin-top:14px}.csub{margin-top:8px;font-size:15px;font-weight:700}.cfill{margin-top:auto;align-self:stretch;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:12px;font-weight:700}.hw{font:600 23px/1 Caveat,cursive;font-style:normal;color:#1d3a8a;transform:rotate(-2deg);white-space:nowrap}.cfill i{display:flex;align-items:center;padding:0 8px;height:28px;overflow:visible;border:2.5px solid #000;border-radius:8px;background:#fff;box-shadow:3px 3px 0 #000}
 
 
 .tag{position:absolute;top:-17px;left:22px;z-index:2;background:#fff;border:2.5px solid #000;border-radius:80px;padding:5px 14px;font:700 14px/1.2 "Plus Jakarta Sans",sans-serif;color:#000;transform:rotate(-3deg)}
@@ -164,7 +171,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 [hidden]{display:none!important}
 .apl{margin-top:14px}.ap{margin-top:28px}.ap-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 14px 22px 6px;scrollbar-width:none;outline:none}.ap-track::-webkit-scrollbar{display:none}.ap-s{flex:none;width:min(340px,72vw);scroll-snap-align:start;margin:0}.ap-s img{display:block;width:100%;height:auto;aspect-ratio:642/909;border:3px solid #000;border-radius:14px;box-shadow:8px 8px 0 #000;background:#fff}.ap-s figcaption{margin-top:14px;font-size:14px;font-weight:700}.ap-sp{flex:none;width:calc(100% - min(340px,72vw) - 56px)}.ap-end{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;aspect-ratio:642/909;padding:28px;border:3px solid #000;border-radius:14px;box-shadow:8px 8px 0 #000;background:#D2F1EF}.ap-end h3{font-size:30px}.ap-ctl{display:flex;align-items:center;gap:16px;margin-top:6px}.ap-btn{width:52px;height:52px;border:3px solid #000;border-radius:50%;background:#fff;font:700 22px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:4px 4px 0 #000;color:#000}.ap-btn:disabled{opacity:.35;cursor:default}.ap-n{font-weight:700;min-width:4em;text-align:center}@media(prefers-reduced-motion:reduce){.ap-track{scroll-behavior:auto}}
 @media(max-width:860px){.hero,.dl,.grid2,.qtop{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.hero{gap:56px;padding-top:16px}.books{max-width:280px}.book{padding:48px 18px 18px}.book>b{font-size:34px}section{padding-block:56px}.sticky{position:static}}
-@media(max-width:600px){header .wrap{position:relative;padding-block:12px 10px;gap:8px}.logo{font-size:22px;gap:8px;white-space:nowrap}.logo svg{width:40px;height:27px}.logo .pill{font-size:12px}.langsel{position:absolute;right:20px;top:12px;margin:0}.langbtn{min-height:40px;padding:0 10px}nav.main{width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}nav.main::-webkit-scrollbar{display:none}nav.main a{font-size:14px;padding:6px 14px;min-height:38px;white-space:nowrap;flex:none}h1{font-size:38px}h2{font-size:30px}section{padding-block:44px}.hero{gap:44px;padding-block:28px 48px}.hero .lead{font-size:18px;margin:16px 0 24px}.books{max-width:230px}.book{padding:40px 16px 16px;box-shadow:8px 8px 0 var(--line)}.book2{box-shadow:8px 8px 0 var(--line);transform:translate(20px,4px) rotate(5deg)}.book>b{font-size:30px}.cdate{font-size:13px;padding:2px 8px;white-space:nowrap}.cbeta{font-size:10px;white-space:nowrap}.btnrow{margin-top:8px}.csub{font-size:13px}.card{padding:20px;border-radius:18px}.grid3,.grid2{gap:16px;margin-top:24px}.num{width:40px;height:40px;font-size:18px;margin-bottom:10px}.dl{gap:28px}.dl .lead{font-size:17px}.btn{padding-inline:20px;font-size:16px}.betacard{padding:22px}.betagrid{margin-top:20px;gap:18px}.origin,.care{font-size:15px;padding-left:16px;border-left-width:5px}.marquee{padding-block:10px}.mq-grp span{font-size:28px}.q{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px 12px 10px}.vote{min-height:52px;border-radius:12px;font-size:15px}}@media(max-width:400px){.logo .pill{display:none}}
+@media(max-width:600px){header .wrap{position:relative;padding-block:12px 10px;gap:8px}.logo{font-size:22px;gap:8px;white-space:nowrap}.logo svg{width:40px;height:27px}.logo .pill{font-size:12px}.langsel{position:absolute;right:20px;top:12px;margin:0}.langbtn{min-height:40px;padding:0 10px}nav.main{width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}nav.main::-webkit-scrollbar{display:none}nav.main a{font-size:14px;padding:6px 14px;min-height:38px;white-space:nowrap;flex:none}h1{font-size:38px}h2{font-size:30px}section{padding-block:44px}.hero{gap:44px;padding-block:28px 48px}.hero .lead{font-size:18px;margin:16px 0 24px}.books{max-width:230px}.book{padding:40px 16px 16px;box-shadow:8px 8px 0 var(--line)}.book2{box-shadow:8px 8px 0 var(--line);transform:translate(20px,4px) rotate(5deg)}.book>b{font-size:30px}.cdate{font-size:13px;padding:2px 8px;white-space:nowrap}.cbeta{font-size:10px;white-space:nowrap}.btnrow{margin-top:8px}.csub{font-size:13px}.hw{font-size:19px}.cfill{gap:6px}.cfill i{height:24px}.card{padding:20px;border-radius:18px}.grid3,.grid2{gap:16px;margin-top:24px}.num{width:40px;height:40px;font-size:18px;margin-bottom:10px}.dl{gap:28px}.dl .lead{font-size:17px}.btn{padding-inline:20px;font-size:16px}.betacard{padding:22px}.betagrid{margin-top:20px;gap:18px}.origin,.care{font-size:15px;padding-left:16px;border-left-width:5px}.marquee{padding-block:10px}.mq-grp span{font-size:28px}.q{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px 12px 10px}.vote{min-height:52px;border-radius:12px;font-size:15px}}@media(max-width:400px){.logo .pill{display:none}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
@@ -172,7 +179,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 <header><div class="wrap">
   <a class="logo disp" href="#accueil" aria-label="Questions for Love, accueil">
     <svg width="56" height="38" viewBox="0 0 44 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 5.25 A12 12 0 0 1 22 24.75 A12 12 0 0 1 22 5.25 Z" fill="currentColor"/></svg>
-    Questions for Love <span class="pill" data-en="beta">bêta</span>
+    Questions for Love
   </a>
   <nav class="main" aria-label="Navigation principale">
     <a href="#accueil" data-v="accueil" data-en="The journal">Le carnet</a>
@@ -204,11 +211,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="book2" aria-hidden="true"></div>
     <div class="book" role="img" aria-label="Couverture du carnet Questions for Love" data-en-aria="Questions for Love journal cover">
       <span class="tag" data-en="Free PDF">PDF gratuit</span>
-      <div class="ctop"><span class="cdate">2026 → 2027</span><span class="cbeta" data-en="Version 1.0 beta">Version 1.0 bêta</span></div>
+      <div class="ctop"><span class="cdate">2026 → 2027</span></div>
       <svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="80" cy="75" r="62" fill="none" stroke="#000" stroke-width="5"/><circle cx="140" cy="75" r="62" fill="none" stroke="#000" stroke-width="5"/><path d="M110 24 A62 62 0 0 1 110 126 A62 62 0 0 1 110 24 Z" fill="#000"/></svg>
       <b>Questions<br>for Love</b>
       <span class="csub" data-en="A yearly ritual for two.">Un rituel annuel à deux.</span>
-      <div class="cfill"><span data-en="Filled in on">Rempli le</span><i></i></div>
+      <div class="cfill"><span data-en="Journal of:">Carnet de :</span><i><em class="hw">Juliette</em></i><span data-en="Filled in on:">Rempli le :</span><i><em class="hw" data-en="Dec 31, 2026">31/12/2026</em></i></div>
     </div>
     </div>
   </div></div>
