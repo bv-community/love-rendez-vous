@@ -104,7 +104,7 @@ section{padding-block:72px}
 
 .tag{position:absolute;top:-17px;left:22px;z-index:2;background:#fff;border:2.5px solid #000;border-radius:80px;padding:5px 14px;font:700 14px/1.2 "Plus Jakarta Sans",sans-serif;color:#000;transform:rotate(-3deg)}
 .marquee{overflow:hidden;background:#D2F1EF;border-top:3px solid var(--line);padding-block:14px;white-space:nowrap}.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}.mq-grp{display:flex;align-items:center;gap:36px;padding-right:36px}.mq-grp span{font:400 clamp(30px,4vw,52px)/1 "Bowlby One",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#000}.mq-grp .mq-dot{font-size:clamp(20px,2.4vw,30px);color:#E8A6BE;-webkit-text-stroke:1.5px #000}@keyframes mq{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}.herobg{background-color:var(--azure)}
-.hcta{position:relative;padding-top:72px}.harrow{position:absolute;left:140px;top:-6px;width:112px;height:86px;transform:rotate(-4deg)}
+#heroh{line-height:.86}.hcta{position:relative;display:inline-block;margin-top:34px}.harrow{position:absolute;left:calc(100% + 6px);top:-74px;width:118px;height:108px}@media(max-width:600px){.hcta{margin-top:30px}.harrow{width:74px;height:68px;top:-46px;left:calc(100% + 2px)}}
 #telecharger{background-color:var(--azure);color:var(--ink);border-bottom:3px solid var(--line)}
 .dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:72px;align-items:center}.dl>.card{order:-1}
 .dl .btnrow{flex-wrap:nowrap;margin-top:6px}#f .err:empty{display:none}.dl .btnrow>.btn,.dl .btnrow>.share{flex:1 1 0;min-width:0}.dl .btnrow .btn{width:100%;font-size:17px;padding-inline:14px;white-space:nowrap}
@@ -201,8 +201,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div>
       <h1 id="heroh"><span class="sr" data-en="A ritual to take care of your relationship">Un rituel pour prendre soin de la relation</span><span class="rlead" aria-hidden="true"></span> <span class="rot" aria-hidden="true"></span></h1>
       <p class="lead" data-en="We’ve cooked up 25 questions for couples to ask each other every year. You might like them.">On a concocté 25 questions à se poser en couple chaque année. Ça peut vous plaire.</p>
-      <div class="hcta"><svg class="harrow" viewBox="0 0 120 92" aria-hidden="true"><path d="M8 6c14 2 30 9 42 20 13 12 21 27 24 44" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"/><path d="M61 58c4 6 8 10 13 15 4-6 9-11 15-15" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <a class="btn" href="#telecharger" data-scroll data-en="Download the journal (PDF)">Télécharger le carnet (PDF)</a></div>
+      <div class="hcta"><a class="btn" href="#telecharger" data-scroll data-en="Download the journal (PDF)">Télécharger le carnet (PDF)</a><svg class="harrow" viewBox="0 0 120 110" aria-hidden="true"><path d="M44 5c22 4 50 16 56 38 6 21-10 40-34 46-18 5-36 4-52 1" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M27 74c-6 6-12 11-19 16 7 4 14 8 22 14" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
     <div class="books">
     <div class="book2" aria-hidden="true"></div>
@@ -229,7 +228,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <div class="hp" aria-hidden="true"><label>Site web <input id="hp1" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div><label for="email" data-en="Email">Email</label><input id="email" type="email" autocomplete="email" required></div>
         <div><label for="pdflang" data-en="Journal language">Langue du carnet</label><select id="pdflang"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="es" lang="es" hidden disabled>Español</option><option value="de" lang="de" hidden disabled>Deutsch</option><option value="it" lang="it" hidden disabled>Italiano</option></select></div>
-        <label class="check"><input id="ok" type="checkbox" required><span data-en="I agree to receive at most one email a year about new versions of Good Love Compass. Unsubscribe in one click. &lt;a href=&quot;#confidentialite&quot;&gt;Privacy&lt;/a&gt;">J'accepte de recevoir au plus un email par an sur les nouvelles versions de Good Love Compass. Désinscription en un clic. <a href="#confidentialite">Confidentialité</a></span></label>
+        <label class="check"><input id="ok" type="checkbox" required><span data-en="I agree to receive at most one email a year about new versions of Good Love Compass. Unsubscribe in one click. Your data stays with us and is never sold.">J'accepte de recevoir au plus un email par an sur les nouvelles versions de Good Love Compass. Désinscription en un clic. Vos données restent chez nous et ne sont jamais revendues.</span></label>
         <p class="err" id="err" aria-live="polite"></p>
         <div class="btnrow"><button class="btn" type="submit" data-en="Download the PDF">Télécharger le PDF</button>
         <div class="share">
@@ -241,7 +240,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
           </div>
           <p class="fine" id="sharemsg" aria-live="polite"></p>
         </div></div>
-        <p class="fine" data-en="Your data stays with us and is never sold.">Vos données restent chez nous et ne sont jamais revendues.</p>
       </form>
       <div class="ok" id="done" hidden aria-live="polite">
         <h3 id="doneTitle">Merci !</h3>
@@ -576,8 +574,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   const T = (fr, en) => L === 'fr' ? fr : L === 'en' ? en : ((TR[en] && TR[en][L]) || en);
   const LANG_LABEL = {fr:'Langue : français', en:'Language: English', es:'Idioma: español', de:'Sprache: Deutsch', it:'Lingua: italiano'};
   const ROT = {
-    fr: ['Un rituel pour', ['prendre soin|de la relation', 'se|redécouvrir', 'grandir|à deux']],
-    en: ['A ritual to', ['take care of|your relationship', 'rediscover|each other', 'grow|together']],
+    fr: ['Un rituel pour', ['prendre soin|de la relation', 'se redécouvrir', 'grandir à deux']],
+    en: ['A ritual to', ['take care of|your relationship', 'rediscover|each other', 'grow together']],
     es: ['Un ritual para', ['cuidar|la relación', 'volver a|descubrirse', 'crecer|juntos']],
     de: ['Ein Ritual, um', ['eure Beziehung|zu pflegen', 'euch neu|zu entdecken', 'gemeinsam|zu wachsen']],
     it: ['Un rituale per', ['prendersi cura|della relazione', 'riscoprirsi|a vicenda', 'crescere|insieme']]
