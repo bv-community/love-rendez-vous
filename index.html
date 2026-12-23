@@ -106,7 +106,7 @@ section{padding-block:72px}
 .marquee{overflow:hidden;background:#D2F1EF;border-top:3px solid var(--line);padding-block:14px;white-space:nowrap}.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}.mq-grp{display:flex;align-items:center;gap:36px;padding-right:36px}.mq-grp span{font:400 clamp(30px,4vw,52px)/1 "Bowlby One",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#000}.mq-grp .mq-dot{font-size:clamp(20px,2.4vw,30px);color:#E8A6BE;-webkit-text-stroke:1.5px #000}@keyframes mq{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}.herobg{background-color:var(--azure)}
 #heroh{line-height:.86;display:flex;flex-direction:column;justify-content:flex-end}.rot>span.on{position:relative}.hcta{position:relative;display:inline-block}.hcta{margin-top:4px}
 #telecharger{background-color:var(--azure);color:var(--ink);border-bottom:3px solid var(--line)}
-.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:72px;align-items:center}.dl>.card{order:-1}.dltxt{position:relative}.dlarrow{position:absolute;left:-92px;top:28px;width:100px;height:82px;pointer-events:none;display:none}@media(max-width:860px){.dlarrow{display:none}}
+.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:120px;align-items:center}.dl>.card{order:-1}#telecharger{position:relative}.dlarrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}@media(max-width:860px){.dlarrow{display:none}}
 .dl .btnrow{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}#f .err:empty{display:none}.dl .btnrow>.btn,.dl .btnrow>.share{flex:1 1 0;min-width:0}.dl .btnrow .btn{width:100%;font-size:17px;padding-inline:14px;white-space:nowrap}
 .dl .lead{margin-top:18px;font-size:19px;opacity:.92}
 form{display:grid;gap:14px;color:var(--ink)}
@@ -218,9 +218,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   </div></div>
 
 
-  <section id="telecharger" class="pat-d"><div class="wrap dl">
+  <section id="telecharger" class="pat-d"><svg class="dlarrow" aria-hidden="true"><path id="da1" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path id="da2" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wrap dl">
     <div class="dltxt">
-      <svg class="dlarrow" viewBox="0 0 110 90" aria-hidden="true"><path d="M100 10C84 4 66 8 56 22c-9 13-8 32-22 44-8 7-18 9-26 8" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round"/><path d="M22 62c-6 5-11 9-15 12 6 3 12 6 18 11" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="eyebrow" data-en="Free">Gratuit</span><h2 data-en="Download the journal">Téléchargez le carnet</h2>
       <p class="lead" data-en="The PDF is free and under a Creative Commons licence: share it freely, just don&#x27;t sell it.">Le PDF est gratuit et sous licence Creative Commons : partagez-le librement, sans le revendre.</p>
     </div>
@@ -582,6 +581,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     it: ['Un rituale per', ['prendersi cura|della relazione', 'riscoprirsi|a vicenda', 'crescere|insieme']]
   };
   let rotI = 0, rotTimer;
+  function drawDlArrow() {
+    const sec = $('telecharger'); if (!sec || !sec.offsetParent || innerWidth <= 860) return;
+    const S = sec.getBoundingClientRect(), R = q => { const r = sec.querySelector(q).getBoundingClientRect(); return {l: r.left - S.left, r: r.right - S.left, t: r.top - S.top, b: r.bottom - S.top, w: r.width, h: r.height}; };
+    const card = R('.card'), lead = R('.dltxt .lead'), btn = R('.btnrow>.btn');
+    const sx = lead.l + lead.w * .35, sy = lead.b + 18, ex = card.r + 22, ey = btn.t + btn.h / 2, cx = ex + 60, cy = ey + 70;
+    $('da1').setAttribute('d', `M${sx} ${sy}C${sx + 10} ${sy + 120} ${cx} ${cy} ${ex} ${ey}`);
+    const a = Math.atan2(ey - cy, ex - cx), L = 16, s1 = a + Math.PI - .55, s2 = a + Math.PI + .55;
+    $('da2').setAttribute('d', `M${ex + L * Math.cos(s1)} ${ey + L * Math.sin(s1)}L${ex} ${ey}L${ex + L * Math.cos(s2)} ${ey + L * Math.sin(s2)}`);
+  }
+  addEventListener('resize', drawDlArrow); addEventListener('load', drawDlArrow); document.fonts && document.fonts.ready.then(drawDlArrow);
   function fitRot() {
     const h = $('heroh'), r = h.querySelector('.rot'); if (!r || !h.offsetParent) return;
     h.style.minHeight = '';
@@ -643,7 +652,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     $('lang').setAttribute('aria-label', LANG_LABEL[L]);
     for (const b of document.querySelectorAll('#langmenu [data-lang]')) b.setAttribute('aria-current', b.dataset.lang === L);
     document.title = 'Good Love Compass · ' + T('Un rituel annuel à deux', 'A yearly ritual for two');
-    renderRot(); renderApercu();
+    renderRot(); renderApercu(); requestAnimationFrame(drawDlArrow);
   }
   const langMenu = open => { $('langmenu').hidden = !open; $('lang').setAttribute('aria-expanded', open); };
   $('lang').addEventListener('click', e => { e.stopPropagation(); langMenu($('langmenu').hidden); if (!$('langmenu').hidden) $('langmenu').querySelector('[aria-current=true]').focus(); });
@@ -667,7 +676,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     for (const v of views) $('v-' + v).hidden = v !== h;
     for (const a of document.querySelectorAll('nav.main a')) { if (a.dataset.v === h) { a.setAttribute('aria-current','page'); const n = a.parentNode; if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - 20; } else a.removeAttribute('aria-current'); }
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
-    if (h === 'accueil') requestAnimationFrame(fitRot);
+    if (h === 'accueil') requestAnimationFrame(() => { fitRot(); drawDlArrow(); });
   }
   addEventListener('hashchange', route);
 
