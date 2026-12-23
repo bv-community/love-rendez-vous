@@ -78,7 +78,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.disp{font-family:"Bowlby One","Plus Jakarta Sans",sans-serif;font-weight:400;line-height:.74;margin:0;text-transform:uppercase}
 h1{font-size:clamp(40px,6vw,68px)}
-.rot{display:grid;color:#000}.rot>span{grid-area:1/1;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .45s ease;pointer-events:none}.rot>span.on{opacity:1;transform:none}.rot>span.out{opacity:0;transform:translateY(-.35em)}.rlead{display:block}@media (prefers-reduced-motion:reduce){.rot>span{transition:none;transform:none}.rot>span.out{transform:none}}
+.rot{display:block;position:relative;color:#000}.rot>span{display:block;position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .45s ease;pointer-events:none}.rot>span.on{opacity:1;transform:none}.rot>span.out{opacity:0;transform:translateY(-.35em)}.rlead{display:block}@media (prefers-reduced-motion:reduce){.rot>span{transition:none;transform:none}.rot>span.out{transform:none}}
 h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:24px}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -104,9 +104,9 @@ section{padding-block:72px}
 
 .tag{position:absolute;top:-17px;left:22px;z-index:2;background:#fff;border:2.5px solid #000;border-radius:80px;padding:5px 14px;font:700 14px/1.2 "Plus Jakarta Sans",sans-serif;color:#000;transform:rotate(-3deg)}
 .marquee{overflow:hidden;background:#D2F1EF;border-top:3px solid var(--line);padding-block:14px;white-space:nowrap}.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}.mq-grp{display:flex;align-items:center;gap:36px;padding-right:36px}.mq-grp span{font:400 clamp(30px,4vw,52px)/1 "Bowlby One",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#000}.mq-grp .mq-dot{font-size:clamp(20px,2.4vw,30px);color:#E8A6BE;-webkit-text-stroke:1.5px #000}@keyframes mq{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}.herobg{background-color:var(--azure)}
-#heroh{line-height:.86}.hcta{position:relative;display:inline-block;margin-top:34px}.harrow{position:absolute;left:calc(100% + 6px);top:-74px;width:118px;height:108px}@media(max-width:600px){.hcta{margin-top:30px}.harrow{width:74px;height:68px;top:-46px;left:calc(100% + 2px)}}
+#heroh{line-height:.86;display:flex;flex-direction:column;justify-content:flex-end}.rot>span.on{position:relative}.hcta{position:relative;display:inline-block}.hcta{margin-top:4px}
 #telecharger{background-color:var(--azure);color:var(--ink);border-bottom:3px solid var(--line)}
-.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:72px;align-items:center}.dl>.card{order:-1}
+.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:72px;align-items:center}.dl>.card{order:-1}.dltxt{position:relative}.dlarrow{position:absolute;left:-92px;top:28px;width:100px;height:82px;pointer-events:none}@media(max-width:860px){.dlarrow{display:none}}
 .dl .btnrow{flex-wrap:nowrap;margin-top:6px}#f .err:empty{display:none}.dl .btnrow>.btn,.dl .btnrow>.share{flex:1 1 0;min-width:0}.dl .btnrow .btn{width:100%;font-size:17px;padding-inline:14px;white-space:nowrap}
 .dl .lead{margin-top:18px;font-size:19px;opacity:.92}
 form{display:grid;gap:14px;color:var(--ink)}
@@ -161,7 +161,7 @@ textarea{min-height:96px;resize:vertical}
 footer{border-top:3px solid var(--line);padding-block:36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;align-items:center;gap:6px;font-weight:700}.madein svg{flex:none}
-.langsel{position:relative;margin-left:4px}.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border:2px solid var(--line);border-radius:80px;background:var(--card);color:var(--ink);cursor:pointer}.langbtn #langflag{display:inline-flex}.flag{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}.caret{width:11px;height:7px}.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);min-width:170px}.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}.langmenu button:hover,.langmenu button[aria-current=true]{background:var(--pink)}
+.langsel{position:relative;margin-left:4px}.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border:2px solid var(--line);border-radius:80px;background:var(--card);color:var(--ink);cursor:pointer}.langbtn #langflag{display:inline-flex;font:400 21px/1 "Bowlby One",sans-serif}.flag{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}.caret{width:11px;height:7px}.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);min-width:170px}.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:none;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}.langmenu button:hover,.langmenu button[aria-current=true]{background:var(--pink)}
 [hidden]{display:none!important}
 .apl{margin-top:14px}.ap{margin-top:28px}.ap-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 14px 22px 6px;scrollbar-width:none;outline:none}.ap-track::-webkit-scrollbar{display:none}.ap-s{flex:none;width:min(340px,72vw);scroll-snap-align:start;margin:0}.ap-s img{display:block;width:100%;height:auto;aspect-ratio:642/909;border:3px solid #000;border-radius:14px;box-shadow:8px 8px 0 #000;background:#fff}.ap-s figcaption{margin-top:14px;font-size:14px;font-weight:700}.ap-sp{flex:none;width:calc(100% - min(340px,72vw) - 56px)}.ap-end{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;aspect-ratio:642/909;padding:28px;border:3px solid #000;border-radius:14px;box-shadow:8px 8px 0 #000;background:#D2F1EF}.ap-end h3{font-size:30px}.ap-ctl{display:flex;align-items:center;gap:16px;margin-top:6px}.ap-btn{width:52px;height:52px;border:3px solid #000;border-radius:50%;background:#fff;font:700 22px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:4px 4px 0 #000;color:#000}.ap-btn:disabled{opacity:.35;cursor:default}.ap-n{font-weight:700;min-width:4em;text-align:center}@media(prefers-reduced-motion:reduce){.ap-track{scroll-behavior:auto}}
 .la{list-style:none;margin:20px 0 0;padding:0;border-top:3px solid #000}.la li{border-bottom:2px solid #000}.la a,.la-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 96px 24px;gap:20px;align-items:center;padding:16px 4px;text-decoration:none;color:#000}.la a:hover{background:#F7D4DC}.la-h b{display:block;font:400 20px/1.15 "Bowlby One",sans-serif;text-transform:uppercase}.la-h i{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:4px;color:#555}.la-d{font-size:15px;line-height:1.45;color:#333}.la-k{display:inline-block;font-size:12px;font-weight:700;border:2px solid #000;border-radius:80px;padding:2px 10px;background:#fff;white-space:nowrap;justify-self:end}.la-go{font-weight:700;font-size:20px}@media(max-width:700px){.la a,.la-r{grid-template-columns:minmax(0,1fr) 20px;gap:6px 12px}.la-h{grid-column:1}.la-go{grid-column:2;grid-row:1}.la-d{grid-column:1/-1}.la-k{grid-column:1;justify-self:start}}
@@ -178,11 +178,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   </a>
   <nav class="main" aria-label="Navigation principale">
     <a href="#accueil" data-v="accueil" data-en="The journal">Le carnet</a>
+    <a href="#apropos" data-v="apropos" data-en="About">À propos</a>
     <a href="#ressources" data-v="ressources" data-en="Resources">Ressources</a>
     <a href="#questions" data-v="questions" data-en="Your questions">Vos questions</a>
-    <a href="#apropos" data-v="apropos" data-en="About">À propos</a>
     <div class="langsel">
-      <button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu" aria-label="Langue : français"><span id="langflag"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu" aria-label="Langue : français"><span id="langflag">FR</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
       <ul class="langmenu" id="langmenu" hidden>
         <li><button type="button" data-lang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>Français</button></li>
         <li><button type="button" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>English</button></li>
@@ -198,10 +198,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 <!-- ACCUEIL -->
 <div id="v-accueil" data-view>
   <div class="herobg pat-d"><div class="wrap hero">
-    <div>
+    <div class="hleft">
       <h1 id="heroh"><span class="sr" data-en="A ritual to take care of your relationship">Un rituel pour prendre soin de la relation</span><span class="rlead" aria-hidden="true"></span> <span class="rot" aria-hidden="true"></span></h1>
       <p class="lead" data-en="We’ve cooked up 25 questions for couples to ask each other every year. You might like them.">On a concocté 25 questions à se poser en couple chaque année. Ça peut vous plaire.</p>
-      <div class="hcta"><a class="btn" href="#telecharger" data-scroll data-en="Download the journal (PDF)">Télécharger le carnet (PDF)</a><svg class="harrow" viewBox="0 0 120 110" aria-hidden="true"><path d="M44 5c22 4 50 16 56 38 6 21-10 40-34 46-18 5-36 4-52 1" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M27 74c-6 6-12 11-19 16 7 4 14 8 22 14" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="hcta"><a class="btn" href="#telecharger" data-scroll data-en="Download the journal (PDF)">Télécharger le carnet (PDF)</a></div>
     </div>
     <div class="books">
     <div class="book2" aria-hidden="true"></div>
@@ -218,10 +218,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 
 
   <section id="telecharger" class="pat-d"><div class="wrap dl">
-    <div>
+    <div class="dltxt">
+      <svg class="dlarrow" viewBox="0 0 110 90" aria-hidden="true"><path d="M100 10C84 4 66 8 56 22c-9 13-8 32-22 44-8 7-18 9-26 8" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round"/><path d="M22 62c-6 5-11 9-15 12 6 3 12 6 18 11" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="eyebrow" data-en="Free">Gratuit</span><h2 data-en="Download the journal">Téléchargez le carnet</h2>
       <p class="lead" data-en="The PDF is free and under a Creative Commons licence: share it freely, just don&#x27;t sell it.">Le PDF est gratuit et sous licence Creative Commons : partagez-le librement, sans le revendre.</p>
-      <p class="muted dlnote" data-en="Leave your email to stay posted about new versions of the journal.">Laissez votre email pour être tenu·e au courant des nouvelles versions du carnet.</p>
     </div>
     <div class="card">
       <form id="f" novalidate>
@@ -581,11 +581,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     it: ['Un rituale per', ['prendersi cura|della relazione', 'riscoprirsi|a vicenda', 'crescere|insieme']]
   };
   let rotI = 0, rotTimer;
+  function fitRot() {
+    const h = $('heroh'), r = h.querySelector('.rot'); if (!r || !h.offsetParent) return;
+    h.style.minHeight = '';
+    const cs = [...r.children], on = cs.map(c => c.classList.contains('on'));
+    let m = 0; for (const c of cs) { c.style.position = 'relative'; m = Math.max(m, c.offsetHeight); c.style.position = ''; }
+    h.style.minHeight = (h.querySelector('.rlead').offsetHeight + m) + 'px';
+  }
+  addEventListener('resize', fitRot); document.fonts && document.fonts.ready.then(fitRot);
   function renderRot() {
     const [lead, words] = ROT[L] || ROT.en, h = $('heroh');
     h.querySelector('.rlead').textContent = lead;
     const r = h.querySelector('.rot'); r.innerHTML = '';
     for (const w of words) { const sp = document.createElement('span'); w.split('|').forEach((t, i) => { if (i) sp.append(document.createElement('br')); sp.append(t); }); r.append(sp); }
+    fitRot();
     rotI = 0; r.children[0].classList.add('on');
     clearInterval(rotTimer);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -629,7 +638,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
       if (el.dataset.frPh === undefined) el.dataset.frPh = el.placeholder;
       el.placeholder = T(el.dataset.frPh, el.dataset.enPh);
     }
-    $('langflag').innerHTML = document.querySelector(`#langmenu [data-lang="${L}"] svg`).outerHTML;
+    $('langflag').textContent = L.toUpperCase();
     $('lang').setAttribute('aria-label', LANG_LABEL[L]);
     for (const b of document.querySelectorAll('#langmenu [data-lang]')) b.setAttribute('aria-current', b.dataset.lang === L);
     document.title = 'Good Love Compass · ' + T('Un rituel annuel à deux', 'A yearly ritual for two');
@@ -657,6 +666,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     for (const v of views) $('v-' + v).hidden = v !== h;
     for (const a of document.querySelectorAll('nav.main a')) { if (a.dataset.v === h) { a.setAttribute('aria-current','page'); const n = a.parentNode; if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - 20; } else a.removeAttribute('aria-current'); }
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    if (h === 'accueil') requestAnimationFrame(fitRot);
   }
   addEventListener('hashchange', route);
 
