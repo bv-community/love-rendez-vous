@@ -222,7 +222,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="dltxt">
       <span class="eyebrow" data-en="Free">Gratuit</span><h2 data-en="Download the journal">Téléchargez le carnet</h2>
       <p class="lead" data-en="The PDF is free and under a Creative Commons licence: share it freely, just don&#x27;t sell it.">Le PDF est gratuit et sous licence Creative Commons : partagez-le librement, sans le revendre.</p>
-      <p class="dlfmt" data-en="Two formats: A4, to fill in on screen or to print, or an A5 booklet to fold. &lt;a href=&quot;#impression&quot;&gt;Printing guide&lt;/a&gt;">Deux formats : A4, à remplir sur écran ou à imprimer, ou livret A5 à plier. <a href="#impression">Guide d'impression</a></p>
+      <p class="dlfmt" data-en="Two formats: A4, to print or to fill in on a computer, or an A5 booklet to print and fold in half. &lt;a href=&quot;#impression&quot;&gt;Printing guide&lt;/a&gt;">Deux formats : A4, à imprimer ou à remplir sur ordinateur, ou livret A5, à imprimer et plier en deux. <a href="#impression">Guide d'impression</a></p>
     </div>
     <div class="card">
       <form id="f" novalidate>
@@ -246,8 +246,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <h3 id="doneTitle">Merci !</h3>
         <p class="muted" id="doneText"></p>
         <div class="fmts" id="pdfs" hidden>
-          <a class="fmt" id="pdf-a4" href="#" target="_blank" rel="noopener"><b>A4</b><span data-en="40 pages to fill in on screen or to print">40 pages à remplir sur écran ou à imprimer</span></a>
-          <a class="fmt" id="pdf-livret" href="#" target="_blank" rel="noopener"><b data-en="Booklet">Livret</b><span data-en="A4 double-sided, folded in half into an A5 booklet">A4 recto verso, plié en deux en livret A5</span></a>
+          <a class="fmt" id="pdf-a4" href="#" target="_blank" rel="noopener"><b data-en="A4 format">Format A4</b><span data-en="To print or to fill in on a computer">À imprimer ou à remplir sur ordinateur</span></a>
+          <a class="fmt" id="pdf-livret" href="#" target="_blank" rel="noopener"><b data-en="A5 booklet">Livret A5</b><span data-en="To print, then fold in half">À imprimer, puis à plier en deux</span></a>
           <p class="fine"><a href="#impression" data-en="How to print it">Comment l'imprimer ?</a></p>
         </div>
       </div>
@@ -658,7 +658,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   function renderApercu() {
     const l = 'fr', n = AP.length + 1; // pages FR seulement tant que le carnet EN n'est pas mis à jour
     $('aptrack').innerHTML = AP.map(([p, f, e], i) => `<figure class="ap-s" role="group" aria-roledescription="${T('page','page')}" aria-label="${i+1} / ${n}"><img src="apercu/${l}-${p}.jpg?v=5" width="642" height="909" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(T('Page ' + p + ' du carnet : ' + f, 'Page ' + p + ' of the journal: ' + e))}"><figcaption>${esc(T(f, e))}</figcaption></figure>`).join('')
-      + `<div class="ap-s" role="group" aria-label="${n} / ${n}"><div class="ap-end"><h3>${T('Et la suite ?','Want the rest?')}</h3><p>${T('40 pages à imprimer en deux exemplaires, un pour chacun·e.','40 pages to print twice, one copy for each of you.')}</p><a class="btn" href="#telecharger" data-scroll>${T('Télécharger le carnet','Download the journal')}</a></div></div><div class="ap-sp" aria-hidden="true"></div>`;
+      + `<div class="ap-s" role="group" aria-label="${n} / ${n}"><div class="ap-end"><h3>${T('Et la suite ?','Want the rest?')}</h3><p>${T('40 pages, en A4 ou en livret A5. Chacun·e télécharge le sien.','40 pages, in A4 or as an A5 booklet. Each of you downloads your own.')}</p><a class="btn" href="#telecharger" data-scroll>${T('Télécharger le carnet','Download the journal')}</a></div></div><div class="ap-sp" aria-hidden="true"></div>`;
     apUpd();
   }
   const apSlides = () => [...$('aptrack').querySelectorAll('.ap-s')];
@@ -741,7 +741,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   let doneName = '';
   function fillDone() {
     $('doneTitle').textContent = doneName ? T('Merci ' + doneName + ' !', 'Thank you, ' + doneName + '!') : T('Merci !', 'Thank you!');
-    if (pdfUrl()) { $('doneText').textContent = T('Votre carnet est prêt. Choisissez le format que vous préférez.', 'Your journal is ready. Choose the format you prefer.'); const b = pdfUrl().replace(/\.pdf$/, ''); $('pdf-a4').href = b + '-a4.pdf'; $('pdf-livret').href = b + '-livret-a4.pdf'; $('pdfs').hidden = false; }
+    if (pdfUrl()) { $('doneText').textContent = T('Choisissez le format que vous préférez.', 'Choose the format you prefer.'); const b = pdfUrl().replace(/\.pdf$/, ''); $('pdf-a4').href = b + '-a4.pdf'; $('pdf-livret').href = b + '-livret-a4.pdf'; $('pdfs').hidden = false; }
     else $('doneText').textContent = T('Le carnet est en cours de finalisation. Vous êtes inscrit·e : nous vous envoyons le PDF dès sa sortie.', 'The journal is being finalised. You’re signed up: we’ll send you the PDF as soon as it’s out.');
   }
   $('f').addEventListener('submit', async e => {
