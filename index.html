@@ -741,7 +741,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   let doneName = '';
   function fillDone() {
     $('doneTitle').textContent = doneName ? T('Merci ' + doneName + ' !', 'Thank you, ' + doneName + '!') : T('Merci !', 'Thank you!');
-    if (pdfUrl()) { $('doneText').textContent = T('Votre carnet est prêt. Choisissez votre format, en deux exemplaires : un pour chacun·e.', 'Your journal is ready. Pick your format, in two copies: one for each of you.'); const b = pdfUrl().replace(/\.pdf$/, ''); $('pdf-a4').href = b + '-a4.pdf'; $('pdf-livret').href = b + '-livret-a4.pdf'; $('pdfs').hidden = false; }
+    if (pdfUrl()) { $('doneText').textContent = T('Votre carnet est prêt. Choisissez le format que vous préférez.', 'Your journal is ready. Choose the format you prefer.'); const b = pdfUrl().replace(/\.pdf$/, ''); $('pdf-a4').href = b + '-a4.pdf'; $('pdf-livret').href = b + '-livret-a4.pdf'; $('pdfs').hidden = false; }
     else $('doneText').textContent = T('Le carnet est en cours de finalisation. Vous êtes inscrit·e : nous vous envoyons le PDF dès sa sortie.', 'The journal is being finalised. You’re signed up: we’ll send you the PDF as soon as it’s out.');
   }
   $('f').addEventListener('submit', async e => {
