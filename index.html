@@ -106,7 +106,7 @@ section{padding-block:72px}
 .marquee{overflow:hidden;background:#D2F1EF;border-top:3px solid var(--line);padding-block:14px;white-space:nowrap}.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}.mq-grp{display:flex;align-items:center;gap:36px;padding-right:36px}.mq-grp span{font:400 clamp(30px,4vw,52px)/1 "Bowlby One",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#000}.mq-grp .mq-dot{font-size:clamp(20px,2.4vw,30px);color:#E8A6BE;-webkit-text-stroke:1.5px #000}@keyframes mq{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}.herobg{background-color:var(--azure)}
 #heroh{line-height:.86;display:flex;flex-direction:column;justify-content:flex-end}.rot>span.on{position:relative}.hcta{position:relative;display:inline-block}.hcta{margin-top:4px}
 #telecharger{background-color:var(--azure);color:var(--ink);border-bottom:3px solid var(--line)}
-.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:120px;align-items:center}.dl>.card{order:-1}#telecharger{position:relative}.dlarrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}@media(max-width:860px){.dlarrow{display:none}}
+.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:120px;align-items:center}.dl>.card{order:-1}#telecharger{position:relative}.dlfmt{margin-top:14px;font-size:15px}.dlfmt a,.fmts .fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}.fmts{display:grid;gap:12px;margin-top:16px}.fmt{display:block;border:3px solid #000;border-radius:16px;padding:12px 16px;background:#fff;box-shadow:4px 4px 0 #000;color:#000;text-decoration:none;transition:transform .12s,box-shadow .12s}.fmt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;background:#F7D4DC}.fmt b{display:block;font:400 19px/1 "Bowlby One",sans-serif;text-transform:uppercase;margin-bottom:4px}.fmt span{font-size:14px}.fmts .fine{margin:4px 0 0}.guide ol li,.guide ul li{margin-bottom:8px}.guide a.btn{text-decoration:none}.dlarrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}@media(max-width:860px){.dlarrow{display:none}}
 .dl .btnrow{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}#f .err:empty{display:none}.dl .btnrow>.btn,.dl .btnrow>.share{flex:1 1 0;min-width:0}.dl .btnrow .btn{width:100%;font-size:17px;padding-inline:14px;white-space:nowrap}
 .dl .lead{margin-top:18px;font-size:19px;opacity:.92}
 form{display:grid;gap:14px;color:var(--ink)}
@@ -222,6 +222,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="dltxt">
       <span class="eyebrow" data-en="Free">Gratuit</span><h2 data-en="Download the journal">Téléchargez le carnet</h2>
       <p class="lead" data-en="The PDF is free and under a Creative Commons licence: share it freely, just don&#x27;t sell it.">Le PDF est gratuit et sous licence Creative Commons : partagez-le librement, sans le revendre.</p>
+      <p class="dlfmt" data-en="Three formats: A4 to print, booklet, or to fill in on screen. &lt;a href=&quot;#impression&quot;&gt;Printing guide&lt;/a&gt;">Trois formats : A4 à imprimer, livret, ou à remplir sur écran. <a href="#impression">Guide d'impression</a></p>
     </div>
     <div class="card">
       <form id="f" novalidate>
@@ -244,7 +245,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
       <div class="ok" id="done" hidden aria-live="polite">
         <h3 id="doneTitle">Merci !</h3>
         <p class="muted" id="doneText"></p>
-        <a class="btn" id="pdf" href="#" hidden data-en="Download the PDF">Télécharger le PDF</a>
+        <div class="fmts" id="pdfs" hidden>
+          <a class="fmt" id="pdf-a4" href="#" target="_blank" rel="noopener"><b data-en="To print">À imprimer</b><span data-en="A4, page by page (40 pages)">A4, page par page (40 pages)</span></a>
+          <a class="fmt" id="pdf-livret" href="#" target="_blank" rel="noopener"><b data-en="Booklet">Livret</b><span data-en="A4 double-sided, folded in half into an A5 booklet">A4 recto verso, plié en deux en livret A5</span></a>
+          <a class="fmt" id="pdf-remplir" href="#" target="_blank" rel="noopener"><b data-en="To fill in on screen">À remplir sur écran</b><span data-en="A4 with fields to type into">A4 avec des champs à remplir</span></a>
+          <p class="fine"><a href="#impression" data-en="How to print it">Comment l'imprimer ?</a></p>
+        </div>
       </div>
     </div>
   </div></section>
@@ -341,6 +347,38 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <p data-en="The journal is free and published under a &lt;a href=&quot;https://creativecommons.org/licenses/by-nc-sa/4.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Creative Commons BY-NC-SA 4.0&lt;/a&gt; licence: you can print it, share it and adapt it freely, as long as you credit Bonne Vie, don’t use it commercially, and share your adaptations under the same licence.">Le carnet est gratuit et publié sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">Creative Commons BY-NC-SA 4.0</a> : vous pouvez l'imprimer, le partager et l'adapter librement, à condition de citer Bonne Vie, de ne pas en faire un usage commercial et de partager vos adaptations sous la même licence.</p>
     <h2 data-en="Contact">Contact</h2>
     <p data-en="A question, an idea, a word of thanks? Write to us at &lt;a href=&quot;mailto:love@bonne-vie.fr&quot;&gt;love@bonne-vie.fr&lt;/a&gt;.">Une question, une idée, un mot gentil ? Écrivez-nous à <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a>.</p>
+  </div>
+</div>
+
+<!-- GUIDE D'IMPRESSION -->
+<div id="v-impression" data-view hidden>
+  <div class="wrap pagehead legal guide">
+    <h1 data-en="Printing guide">Guide d’impression</h1>
+    <p data-en="The journal comes in three formats. Whichever you choose, you each need your own copy: each of you fills in Part 1 on your own before you meet up.">Le carnet existe en trois formats. Quel que soit votre choix, il vous faut un exemplaire chacun·e : chacun·e remplit la partie 1 de son côté avant de vous retrouver.</p>
+    <h2 data-en="A4 to print">A4 à imprimer</h2>
+    <p data-en="The simplest option: 40 A4 pages, in order.">Le plus simple : 40 pages A4, dans l’ordre.</p>
+    <ul>
+      <li data-en="Print in A4, single- or double-sided, as you prefer.">Imprimez en A4, en recto seul ou en recto verso, comme vous préférez.</li>
+      <li data-en="Black and white is fine: the journal is designed for it.">Le noir et blanc suffit : le carnet est conçu pour.</li>
+      <li data-en="Staple the pages in the top left corner, or slip them into a folder.">Agrafez les pages en haut à gauche, ou glissez-les dans une pochette.</li>
+    </ul>
+    <h2 data-en="Booklet">Livret</h2>
+    <p data-en="For a real A5 journal: 10 A4 sheets printed on both sides, folded in half and stapled. The pages are already arranged in the right order.">Pour un vrai carnet A5 : 10 feuilles A4 imprimées recto verso, pliées en deux et agrafées. Les pages sont déjà placées dans le bon ordre.</p>
+    <ol>
+      <li data-en="Print in A4 at “actual size” (100%), not “fit to page”, double-sided with binding on the <strong>short edge</strong>.">Imprimez en A4 en « taille réelle » (100 %), sans « ajuster à la page », en recto verso avec reliure sur le <strong>bord court</strong>.</li>
+      <li data-en="Keep the sheets in the order they come out, then fold the whole stack in half.">Gardez les feuilles dans l’ordre de sortie, puis pliez toute la pile en deux.</li>
+      <li data-en="Staple along the fold (two staples), or sew it with a few stitches.">Agrafez dans le pli (deux agrafes), ou cousez-le avec quelques points.</li>
+    </ol>
+    <p class="muted" data-en="Tip: print the first sheet on its own to check that the pages are the right way round. If your printer can’t do double-sided, print the odd pages, put the stack back in the tray, then print the even pages.">Astuce : imprimez d’abord la première feuille seule pour vérifier le sens des pages. Si votre imprimante ne fait pas le recto verso, imprimez les pages impaires, remettez la pile dans le bac, puis imprimez les pages paires.</p>
+    <h2 data-en="To fill in on screen">À remplir sur écran</h2>
+    <p data-en="A4 PDF with fields to type your answers into, on a computer or tablet.">Un PDF A4 avec des champs pour taper vos réponses, sur ordinateur ou tablette.</p>
+    <ul>
+      <li data-en="Download it and open it with Adobe Acrobat Reader (free) or Preview on a Mac. In a browser, what you type isn’t always saved.">Téléchargez-le et ouvrez-le avec Adobe Acrobat Reader (gratuit) ou Aperçu sur Mac. Dans un navigateur, la saisie ne s’enregistre pas toujours.</li>
+      <li data-en="Save regularly, and keep your file in a safe place: your answers stay on your device.">Enregistrez régulièrement, et gardez votre fichier en lieu sûr : vos réponses restent sur votre appareil.</li>
+      <li data-en="Each of you downloads your own copy.">Chacun·e télécharge son propre exemplaire.</li>
+    </ul>
+    <p data-en="A question about printing? Write to us at &lt;a href=&quot;mailto:love@bonne-vie.fr&quot;&gt;love@bonne-vie.fr&lt;/a&gt;.">Une question sur l’impression ? Écrivez-nous à <a href="mailto:love@bonne-vie.fr">love@bonne-vie.fr</a>.</p>
+    <p><a class="btn" href="#telecharger" data-en="Download the journal">Télécharger le carnet</a></p>
   </div>
 </div>
 
@@ -556,7 +594,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
 
 <footer><div class="wrap">
   <p class="madein">Made in Paris with love <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" fill="#E8A6BE" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg></p>
-  <nav aria-label="Informations légales"><a href="#apropos" data-en="About">À propos</a><a href="#mentions" data-en="Legal notice">Mentions légales</a><a href="#confidentialite" data-en="Privacy">Confidentialité</a><a href="mailto:love@bonne-vie.fr" data-en="Contact">Contact</a></nav>
+  <nav aria-label="Informations légales"><a href="#apropos" data-en="About">À propos</a><a href="#impression" data-en="Printing guide">Guide d’impression</a><a href="#mentions" data-en="Legal notice">Mentions légales</a><a href="#confidentialite" data-en="Privacy">Confidentialité</a><a href="mailto:love@bonne-vie.fr" data-en="Contact">Contact</a></nav>
 </div></footer>
 
 <script>
@@ -583,8 +621,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   let rotI = 0, rotTimer;
   function drawDlArrow() {
     const sec = $('telecharger'); if (!sec || !sec.offsetParent || innerWidth <= 860) return;
+    sec.querySelector('.dlarrow').style.visibility = $('f').hidden ? 'hidden' : '';
     const S = sec.getBoundingClientRect(), R = q => { const r = sec.querySelector(q).getBoundingClientRect(); return {l: r.left - S.left, r: r.right - S.left, t: r.top - S.top, b: r.bottom - S.top, w: r.width, h: r.height}; };
-    const card = R('.card'), lead = R('.dltxt .lead'), btn = R('.btnrow>.btn');
+    const card = R('.card'), lead = R('.dltxt'), btn = R('.btnrow>.btn');
     const sx = lead.l + lead.w * .35, sy = lead.b + 18, ex = card.r + 22, ey = btn.t + btn.h / 2, cx = ex + 60, cy = ey + 70;
     $('da1').setAttribute('d', `M${sx} ${sy}C${sx + 10} ${sy + 120} ${cx} ${cy} ${ex} ${ey}`);
     const a = Math.atan2(ey - cy, ex - cx), L = 16, s1 = a + Math.PI - .55, s2 = a + Math.PI + .55;
@@ -668,7 +707,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('langmenu').hidden) { langMenu(false); $('lang').focus(); } });
 
   /* ---------- Vues ---------- */
-  const views = ['accueil','ressources','questions','apropos','mentions','confidentialite'];
+  const views = ['accueil','ressources','questions','apropos','impression','mentions','confidentialite'];
   function route() {
     let h = location.hash.slice(1);
     let target = null;
@@ -705,7 +744,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   let doneName = '';
   function fillDone() {
     $('doneTitle').textContent = doneName ? T('Merci ' + doneName + ' !', 'Thank you, ' + doneName + '!') : T('Merci !', 'Thank you!');
-    if (pdfUrl()) { $('doneText').textContent = T('Votre carnet est prêt. Imprimez-le en deux exemplaires, un pour chacun.', 'Your journal is ready. Print two copies, one for each of you.'); $('pdf').href = pdfUrl(); $('pdf').hidden = false; }
+    if (pdfUrl()) { $('doneText').textContent = T('Votre carnet est prêt. Choisissez votre format, en deux exemplaires : un pour chacun·e.', 'Your journal is ready. Pick your format, in two copies: one for each of you.'); const b = pdfUrl().replace(/\.pdf$/, ''); $('pdf-a4').href = b + '-a4.pdf'; $('pdf-livret').href = b + '-livret-a4.pdf'; $('pdf-remplir').href = b + '-a4-a-remplir.pdf'; $('pdfs').hidden = false; }
     else $('doneText').textContent = T('Le carnet est en cours de finalisation. Vous êtes inscrit·e : nous vous envoyons le PDF dès sa sortie.', 'The journal is being finalised. You’re signed up: we’ll send you the PDF as soon as it’s out.');
   }
   $('f').addEventListener('submit', async e => {
@@ -719,7 +758,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     try { const u = await rpc('signup', { p_email: email.value.trim(), p_prenom: doneName, p_lang: pdfLang(), p_hp: $('hp1').value }); serverPdf = typeof u === 'string' && /^https:\/\//.test(u) ? u : ''; }
     catch (err) { if (SUPABASE_URL) { btn.disabled = false; $('err').textContent = T('Inscription impossible pour le moment. Réessayez dans un instant.', 'We couldn’t sign you up just now. Please try again in a moment.'); return; } }
     fillDone();
-    $('f').hidden = true; $('done').hidden = false;
+    $('f').hidden = true; $('done').hidden = false; drawDlArrow();
   });
 
 
