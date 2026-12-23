@@ -902,7 +902,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     var send = function () {
       if (!window.goatcounter || !window.goatcounter.count) return;
       var v = location.hash.replace('#', '') || 'accueil';
-      window.goatcounter.count({ path: '/questionsforlove/' + v, title: 'Good Love Compass · ' + v });
+      window.goatcounter.count({ path: '/goodlovecompass/' + v, title: 'Good Love Compass · ' + v });
     };
     var wait = function () { if (window.goatcounter && window.goatcounter.count) send(); else setTimeout(wait, 300); };
     window.addEventListener('load', wait);
