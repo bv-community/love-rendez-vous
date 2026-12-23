@@ -54,7 +54,7 @@ returns text language sql stable security definer set search_path = public as $$
   with s as (select (select v from app_settings where k = 'pdf_base') b,
                     string_to_array(nullif((select v from app_settings where k = 'pdf_langs'), ''), ',') l)
   select case when coalesce(b, '') = '' or l is null then null
-              else b || 'questions-for-love-' ||
+              else b || 'good-love-compass-' ||
                    case when p_lang = any(l) then p_lang when 'en' = any(l) then 'en' when 'fr' = any(l) then 'fr' else l[1] end
                    || '.pdf' end
   from s;
