@@ -69,10 +69,11 @@
   src: url(fonts/PlusJakartaSans-500-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-:root{color-scheme:light dark;
+:root{--bg:#fff;--ink:#000;--line:#000;--card:#fff;--mute:#4a4d52;--pink:#F7D4DC;--sun:#D2F1EF;--mauve:#F7D4DC;--sage:#E8A6BE;--azure:#D2F1EF}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
 --bg:light-dark(#fff,#0f1f1e);--ink:light-dark(#000,#FFF5E3);--line:light-dark(#000,#FFF5E3);
 --card:light-dark(#fff,#18302e);--mute:light-dark(#4a4d52,#c9c2b4);
---pink:light-dark(#F7D4DC,#5a2f35);--sun:light-dark(#D2F1EF,#1f4441);--mauve:light-dark(#F7D4DC,#3a2a31);--sage:#E8A6BE;--azure:light-dark(#D2F1EF,#12302e)}
+--pink:light-dark(#F7D4DC,#5a2f35);--sun:light-dark(#D2F1EF,#1f4441);--mauve:light-dark(#F7D4DC,#3a2a31);--sage:#E8A6BE;--azure:light-dark(#D2F1EF,#12302e)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
