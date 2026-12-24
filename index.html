@@ -657,7 +657,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   const AP = [[1,'Couverture','Cover'],[2,'Citation','Quote'],[3,'Bienvenue','Welcome'],[4,'Mode d’emploi','How it works'],[5,'Sommaire','Contents'],[6,'Partie 1 · Chacun·e de son côté','Part 1 · Each on your own'],[7,'L’année écoulée','The year gone by']];
   function renderApercu() {
     const l = 'fr', n = AP.length + 1; // pages FR seulement tant que le carnet EN n'est pas mis à jour
-    $('aptrack').innerHTML = AP.map(([p, f, e], i) => `<figure class="ap-s" role="group" aria-roledescription="${T('page','page')}" aria-label="${i+1} / ${n}"><img src="apercu/${l}-${p}.jpg?v=7" width="642" height="909" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(T('Page ' + p + ' du carnet : ' + f, 'Page ' + p + ' of the journal: ' + e))}"><figcaption>${esc(T(f, e))}</figcaption></figure>`).join('')
+    $('aptrack').innerHTML = AP.map(([p, f, e], i) => `<figure class="ap-s" role="group" aria-roledescription="${T('page','page')}" aria-label="${i+1} / ${n}"><img src="apercu/${l}-${p}.jpg?v=8" width="642" height="909" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(T('Page ' + p + ' du carnet : ' + f, 'Page ' + p + ' of the journal: ' + e))}"><figcaption>${esc(T(f, e))}</figcaption></figure>`).join('')
       + `<div class="ap-s" role="group" aria-label="${n} / ${n}"><div class="ap-end"><h3>${T('Et la suite ?','Want the rest?')}</h3><p>${T('40 pages, en A4 ou en livret A5. Chacun·e télécharge le sien.','40 pages, in A4 or as an A5 booklet. Each of you downloads your own.')}</p><a class="btn" href="#telecharger" data-scroll>${T('Télécharger le carnet','Download the journal')}</a></div></div><div class="ap-sp" aria-hidden="true"></div>`;
     apUpd();
   }
