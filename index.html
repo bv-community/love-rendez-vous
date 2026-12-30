@@ -275,7 +275,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="grid3">
       <div class="card"><span class="num">1</span><h3 data-en="One journal each">Un carnet chacun</h3><p class="muted" data-en="Download the journal and print two copies, one for each of you. You can also fill it in on a computer if you prefer.">Téléchargez le carnet et imprimez-le en deux exemplaires, un pour chacun·e. Vous pouvez aussi le remplir sur ordinateur si vous préférez.</p></div>
       <div class="card"><span class="num">2</span><h3 data-en="Each on your own">Chacun·e de son côté</h3><p class="muted" data-en="Set aside two to three hours, alone, to answer the questions about the year gone by and the year ahead.">Prenez une à deux heures, seul·e, pour répondre aux questions sur l'année écoulée et l'année à venir.</p></div>
-      <div class="card"><span class="num">3</span><h3 data-en="Together">Tous les deux</h3><p class="muted" data-en="Meet up for an evening for two and share your answers.">Retrouvez-vous pour une soirée à deux et partagez vos réponses.</p></div>
+      <div class="card"><span class="num">3</span><h3 data-en="Together">À deux</h3><p class="muted" data-en="Meet up for an evening for two and share your answers.">Retrouvez-vous pour une soirée à deux et partagez vos réponses.</p></div>
     </div>
   </div></section>
 
@@ -319,7 +319,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <div class="hp" aria-hidden="true"><label>Site web <input id="hp2" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div><label for="qt" data-en="Your question">Votre question</label><textarea id="qt" maxlength="240" placeholder="Ex. : Qu'est-ce qui m'a fait me sentir aimé·e cette année ?" data-en-ph="E.g. What made me feel loved this year?"></textarea></div>
         <div><label for="qs" data-en="Part of the journal">Partie du carnet</label>
-          <select id="qs"><option value="L'année écoulée" data-en="The year gone by">Partie 1 · L'année écoulée</option><option value="L'année à venir" data-en="The year ahead">Partie 1 · L'année à venir</option><option value="Le rendez-vous à deux" data-en="Together">Partie 2 · Tous les deux</option></select></div>
+          <select id="qs"><option value="L'année écoulée" data-en="The year gone by">Partie 1 · L'année écoulée</option><option value="L'année à venir" data-en="The year ahead">Partie 1 · L'année à venir</option><option value="Le rendez-vous à deux" data-en="Together">Partie 2 · À deux</option></select></div>
         <p class="err" id="qerr" aria-live="polite"></p>
         <button class="btn" type="submit" data-en="Suggest">Proposer</button>
         <p class="fine" data-en="Suggestions are published right away and reviewed every day.">Les propositions sont publiées tout de suite et relues chaque jour.</p>
@@ -666,7 +666,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   const AP = [[1,'Couverture','Cover'],[2,'Citation','Quote'],[3,'Bienvenue','Welcome'],[4,'Mode d’emploi','How it works'],[5,'Au programme','What’s inside'],[6,'Partie 1 · Chacun·e de son côté','Part 1 · Each on your own'],[7,'L’année écoulée','The year gone by']];
   function renderApercu() {
     const l = L === 'en' ? 'en' : 'fr', n = AP.length + 1; // pages FR seulement tant que le carnet EN n'est pas mis à jour
-    $('aptrack').innerHTML = AP.map(([p, f, e], i) => `<figure class="ap-s" role="group" aria-roledescription="${T('page','page')}" aria-label="${i+1} / ${n}"><img src="apercu/${l}-${p}.jpg?v=20" width="642" height="909" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(T('Page ' + p + ' du carnet : ' + f, 'Page ' + p + ' of the journal: ' + e))}"><figcaption>${esc(T(f, e))}</figcaption></figure>`).join('')
+    $('aptrack').innerHTML = AP.map(([p, f, e], i) => `<figure class="ap-s" role="group" aria-roledescription="${T('page','page')}" aria-label="${i+1} / ${n}"><img src="apercu/${l}-${p}.jpg?v=21" width="642" height="909" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(T('Page ' + p + ' du carnet : ' + f, 'Page ' + p + ' of the journal: ' + e))}"><figcaption>${esc(T(f, e))}</figcaption></figure>`).join('')
       + `<div class="ap-s" role="group" aria-label="${n} / ${n}"><div class="ap-end"><h3>${T('Et la suite ?','Want the rest?')}</h3><p>${T('40 pages, en A4 ou en livret A5. Chacun·e télécharge le sien.','40 pages, in A4 or as an A5 booklet. Each of you downloads your own.')}</p><a class="btn" href="#telecharger" data-scroll>${T('Télécharger le carnet','Download the journal')}</a></div></div><div class="ap-sp" aria-hidden="true"></div>`;
     apUpd();
   }
@@ -837,7 +837,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   /* ---------- Questions ---------- */
   const PART_A = "L'année écoulée", PART_B = "L'année à venir", PART_C = 'Le rendez-vous à deux';
   const PARTS_EN = {[PART_A]:'The year gone by', [PART_B]:'The year ahead', [PART_C]:'Together'};
-  const PARTS_FR = {[PART_A]:'Partie 1 · L’année écoulée', [PART_B]:'Partie 1 · L’année à venir', [PART_C]:'Partie 2 · Tous les deux'};
+  const PARTS_FR = {[PART_A]:'Partie 1 · L’année écoulée', [PART_B]:'Partie 1 · L’année à venir', [PART_C]:'Partie 2 · À deux'};
   const partLabel = p => PARTS_EN[p] ? T(PARTS_FR[p] || p, PARTS_EN[p]) : p;
   const BASE = [
     ['b1',PART_A,'Feuilleter l’année : quels moments marquants pour notre relation, mois par mois ?','Leafing through the year: which moments mattered for our relationship, month by month?'],
