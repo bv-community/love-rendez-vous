@@ -108,7 +108,7 @@ section{padding-block:72px}
 .marquee{overflow:hidden;background:#D2F1EF;border-top:3px solid var(--line);padding-block:14px;white-space:nowrap}.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}.mq-grp{display:flex;align-items:center;gap:36px;padding-right:36px}.mq-grp span{font:400 clamp(30px,4vw,52px)/1 "Bowlby One",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#000}.mq-grp .mq-dot{font-size:clamp(20px,2.4vw,30px);color:#E8A6BE;-webkit-text-stroke:1.5px #000}@keyframes mq{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}.herobg{background-color:var(--azure)}
 #heroh{line-height:.86;display:flex;flex-direction:column;justify-content:flex-end}.rot>span.on{position:relative}.hcta{position:relative;display:inline-block}.hcta{margin-top:4px}
 #telecharger{background-color:var(--azure);color:var(--ink);border-bottom:3px solid var(--line)}
-.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:120px;align-items:center}.dl>.card{order:-1}#telecharger{position:relative}.dlfmt{margin-top:14px;font-size:15px}.dlfmt a,.fmts .fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}.fmts{display:grid;gap:12px;margin-top:16px}.fmt{display:block;border:3px solid #000;border-radius:16px;padding:12px 16px;background:#fff;box-shadow:4px 4px 0 #000;color:#000;text-decoration:none;transition:transform .12s,box-shadow .12s}.fmt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;background:#F7D4DC}.fmt b{display:block;font:400 19px/1 "Bowlby One",sans-serif;text-transform:uppercase;margin-bottom:4px}.fmt span{font-size:14px}.fmts .fine{margin:4px 0 0}.guide ol li,.guide ul li{margin-bottom:8px}.guide a.btn{text-decoration:none}.dlarrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}@media(max-width:860px){.dlarrow{display:none}}
+.dl{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:120px;align-items:center}.dl>.card{order:-1}#telecharger{position:relative}.pause{margin-top:16px;padding:12px 16px;border:3px solid #000;border-radius:14px;background:#F7D4DC;font-weight:600;font-size:15px}.dlfmt{margin-top:14px;font-size:15px}.dlfmt a,.fmts .fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}.fmts{display:grid;gap:12px;margin-top:16px}.fmt{display:block;border:3px solid #000;border-radius:16px;padding:12px 16px;background:#fff;box-shadow:4px 4px 0 #000;color:#000;text-decoration:none;transition:transform .12s,box-shadow .12s}.fmt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;background:#F7D4DC}.fmt b{display:block;font:400 19px/1 "Bowlby One",sans-serif;text-transform:uppercase;margin-bottom:4px}.fmt span{font-size:14px}.fmts .fine{margin:4px 0 0}.guide ol li,.guide ul li{margin-bottom:8px}.guide a.btn{text-decoration:none}.dlarrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}@media(max-width:860px){.dlarrow{display:none}}
 .dl .btnrow{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}#f .err:empty{display:none}.dl .btnrow>.btn,.dl .btnrow>.share{flex:1 1 0;min-width:0}.dl .btnrow .btn{width:100%;font-size:17px;padding-inline:14px;white-space:nowrap}
 .dl .lead{margin-top:18px;font-size:19px;opacity:.92}
 form{display:grid;gap:14px;color:var(--ink)}
@@ -206,7 +206,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="hleft">
       <h1 id="heroh"><span class="sr" data-en="A ritual to take care of your relationship">Un rituel pour prendre soin de la relation</span><span class="rlead" aria-hidden="true"></span> <span class="rot" aria-hidden="true"></span></h1>
       <p class="lead" data-en="We’ve cooked up 25 questions for couples to ask each other every year. We’re sharing them with you (and it’s free!)">On a concocté 25 questions à se poser en couple chaque année. On vous les partage (et c’est gratuit !)</p>
-      <div class="hcta"><a class="btn" href="#telecharger" data-scroll data-en="Download the journal (PDF)">Télécharger le carnet (PDF)</a></div>
+      <div class="hcta"><a class="btn" href="#telecharger" data-scroll data-en="Get the new version">Recevoir la nouvelle version</a></div>
     </div>
     <div class="books">
     <div class="book2" aria-hidden="true"></div>
@@ -225,6 +225,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
     <div class="dltxt">
       <span class="eyebrow" data-en="Free">Gratuit</span><h2 data-en="Download the journal">Téléchargez le carnet</h2>
       <p class="lead" data-en="The PDF is free and under a Creative Commons licence: share it freely, just don&#x27;t sell it.">Le PDF est gratuit et sous licence Creative Commons : partagez-le librement, sans le revendre.</p>
+      <p class="pause" data-en="A new version of the journal is coming soon. Downloads are paused in the meantime: leave your email and we’ll let you know when it’s out.">Une nouvelle version du carnet arrive prochainement. Le téléchargement est en pause en attendant : laissez votre email, on vous prévient dès sa sortie.</p>
     </div>
     <div class="card">
       <form id="f" novalidate>
@@ -233,7 +234,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
         <div><label for="pdflang" data-en="Journal language">Langue du carnet</label><select id="pdflang"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="es" lang="es" hidden disabled>Español</option><option value="de" lang="de" hidden disabled>Deutsch</option><option value="it" lang="it" hidden disabled>Italiano</option></select></div>
         <label class="check"><input id="ok" type="checkbox" required><span data-en="I agree to receive the new versions of Good Love Compass. Unsubscribe in one click. Your data stays with us and will never be sold.">J'accepte de recevoir les nouvelles versions du Good Love Compass. Désinscription en un clic. Vos données restent chez nous et ne seront jamais vendues.</span></label>
         <p class="err" id="err" aria-live="polite"></p>
-        <div class="btnrow"><button class="btn" type="submit" data-en="Download the PDF">Télécharger le PDF</button>
+        <div class="btnrow"><button class="btn" type="submit" data-en="Notify me">Me prévenir</button>
         <div class="share">
           <button class="btn sharebtn" id="share" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sharemenu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Share the love</span></button>
           <div class="sharemenu" id="sharemenu" hidden>
@@ -733,7 +734,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   const pdfLang = () => $('pdflang').value || L;
   // Le lien du PDF est renvoyé par la fonction signup de Supabase après l'inscription (PDF hébergés dans les Releases GitHub).
   let serverPdf = '';
-  const pdfUrl = () => serverPdf || PDF_URLS[pdfLang()] || PDF_URLS.en || PDF_URLS.fr || '';
+  const PAUSE = true; // AD, 30/12 : téléchargements en pause, nouvelle version en préparation
+  const pdfUrl = () => PAUSE ? '' : (serverPdf || PDF_URLS[pdfLang()] || PDF_URLS.en || PDF_URLS.fr || '');
   $('pdflang').value = L;
   $('pdflang').addEventListener('change', () => { pdfLangTouched = true; });
   /* ---------- Configuration Supabase (Project Settings > API) ---------- */
@@ -751,7 +753,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}.madein{display:inline-flex;
   function fillDone() {
     $('doneTitle').textContent = doneName ? T('Merci ' + doneName + ' !', 'Thank you, ' + doneName + '!') : T('Merci !', 'Thank you!');
     if (pdfUrl()) { $('doneText').textContent = T('Choisissez le format que vous préférez.', 'Choose the format you prefer.'); const b = pdfUrl().replace(/\.pdf$/, ''); $('pdf-a4').href = b + '-a4.pdf'; $('pdf-livret').href = b + '-livret-a4.pdf'; $('pdfs').hidden = false; }
-    else $('doneText').textContent = T('Le carnet est en cours de finalisation. Vous êtes inscrit·e : nous vous envoyons le PDF dès sa sortie.', 'The journal is being finalised. You’re signed up: we’ll send you the PDF as soon as it’s out.');
+    else $('doneText').textContent = T('Une nouvelle version du carnet arrive prochainement. Le téléchargement est en pause en attendant. Vous êtes bien inscrit·e : on vous prévient dès sa sortie.', 'A new version of the journal is coming soon. Downloads are paused in the meantime. You’re signed up: we’ll let you know as soon as it’s out.');
   }
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
